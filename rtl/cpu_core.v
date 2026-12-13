@@ -1,119 +1,155 @@
-// CPU Core: одноцикловый процессор
-// PC -> ROM -> Control Unit -> Register File -> ALU -> RAM / блок ветвлений
+`timescale 1ns / 1ps
+// CPU Core: одноцикловый 16-битный процессор с 32-битными инструкциями.
+// PC -> ROM -> Control Unit -> Register File -> ALU -> RAM / MMIO.
+// WAIT останавливает PC на imm18 тактов; HALT останавливает процессор навсегда.
 module cpu_core (
     input  wire        clk,
     input  wire        rst,
     output wire        halted,
     // интерфейс Instruction ROM
-    output wire [7:0]  rom_addr,
-    input  wire [15:0] rom_data,
-    // интерфейс Data RAM
-    output wire [5:0]  ram_addr,
-    output wire [15:0] ram_wdata,
-    output wire        ram_we,
-    input  wire [15:0] ram_rdata
+    output wire [8:0]  rom_addr,
+    input  wire [31:0] rom_data,
+    // интерфейс памяти / MMIO
+    output wire [7:0]  mem_addr,
+    output wire [15:0] mem_wdata,
+    output wire        mem_we,
+    output wire        mem_re,
+    input  wire [15:0] mem_rdata
 );
-    // --- Program Counter ---
-    reg  [7:0] pc;
-    wire [7:0] pc_next;
-    wire       halt_int;
+    // --- Program Counter и состояние ожидания ---
+    reg  [8:0]  pc;
+    reg         halted_r;
+    reg         wait_busy;
+    reg  [17:0] wait_cnt;
+    reg         z_flag;
+    reg         lt_flag;
 
     assign rom_addr = pc;
-    assign halted   = halt_int;
+    assign halted   = halted_r;
 
-    // --- Извлечение полей инструкции ---
-    wire [15:0] instr     = rom_data;
-    wire [3:0]  opcode    = instr[15:12];
-    wire [2:0]  f_rd      = instr[11:9];
-    wire [2:0]  f_rs      = instr[8:6];
-    wire [2:0]  f_rt      = instr[5:3];
-    wire [8:0]  imm9_raw  = instr[8:0];
-    wire [5:0]  imm6_raw  = instr[5:0];
-    wire [7:0]  jmp_addr  = instr[7:0];
-    wire [5:0]  br_off    = instr[5:0];
+    // --- Поля инструкции: [31:27] op | [26:24] rd | [23:21] rs | [20:18] rt | [17:0] imm ---
+    wire [4:0]  opcode = rom_data[31:27];
+    wire [2:0]  f_rd   = rom_data[26:24];
+    wire [2:0]  f_rs   = rom_data[23:21];
+    wire [2:0]  f_rt   = rom_data[20:18];
+    wire [17:0] imm18  = rom_data[17:0];
 
-    wire [15:0] imm9_sext = {{7{imm9_raw[8]}},  imm9_raw};
-    wire [15:0] imm6_sext = {{10{imm6_raw[5]}}, imm6_raw};
-    wire [15:0] off_sext  = {{10{br_off[5]}},   br_off};
+    wire [15:0] imm16  = imm18[15:0];
+    wire [8:0]  target = imm18[8:0];
 
     // --- Control Unit ---
-    wire       reg_we, mem_re, mem_we, alu_b_imm;
+    wire       reg_we, mem_we_c, alu_b_imm, set_flags;
+    wire       is_bz, is_bne, is_blt, is_bge, is_jump, is_wait, is_halt;
     wire [1:0] wd_sel;
-    wire       is_branch_eq, is_branch_ne, is_jump, is_halt;
-    wire [3:0] alu_op;
+    wire [4:0] alu_op;
+    wire       mem_re_c;
 
     control_unit u_ctrl (
-        .opcode       (opcode),
-        .reg_we       (reg_we),
-        .mem_re       (mem_re),
-        .mem_we       (mem_we),
-        .wd_sel       (wd_sel),
-        .alu_b_imm    (alu_b_imm),
-        .is_branch_eq (is_branch_eq),
-        .is_branch_ne (is_branch_ne),
-        .is_jump      (is_jump),
-        .is_halt      (is_halt),
-        .alu_op       (alu_op)
+        .opcode      (opcode),
+        .reg_we      (reg_we),
+        .mem_re      (mem_re_c),
+        .mem_we      (mem_we_c),
+        .wd_sel      (wd_sel),
+        .alu_b_imm   (alu_b_imm),
+        .set_flags   (set_flags),
+        .is_bz       (is_bz),
+        .is_bne      (is_bne),
+        .is_blt      (is_blt),
+        .is_bge      (is_bge),
+        .is_jump     (is_jump),
+        .is_wait     (is_wait),
+        .is_halt     (is_halt),
+        .alu_op      (alu_op)
     );
 
-    assign halt_int = is_halt;
-
     // --- Register File ---
-    // порт1: rs (R-тип) / база (LOAD, STORE)
-    // порт2: rt (R-тип) / данные STORE
-    // порт3: rs ветвления (поле [11:9])
-    wire [2:0]  raddr2 = (opcode == 4'b1011) ? f_rd : f_rt; // STORE: данные в [11:9]
-    wire [15:0] rs_val, rt_val, rs_br_val;
+    // порт1: rs (R-тип) / адрес (LOAD, STORE)
+    // порт2: rt (R-тип)
+    // порт3: rd (источник CMPI)
+    wire [15:0] rs_val, rt_val, rd_val;
     wire [15:0] wd_data;
+
+    wire rf_we = reg_we & ~rst & ~halted_r & ~wait_busy;
 
     regfile u_rf (
         .clk    (clk),
         .rst    (rst),
-        .we     (reg_we),
+        .we     (rf_we),
         .waddr  (f_rd),
         .wdata  (wd_data),
         .raddr1 (f_rs),
-        .raddr2 (raddr2),
+        .raddr2 (f_rt),
         .raddr3 (f_rd),
         .rdata1 (rs_val),
         .rdata2 (rt_val),
-        .rdata3 (rs_br_val)
+        .rdata3 (rd_val)
     );
 
     // --- ALU ---
-    wire [15:0] alu_b = alu_b_imm ? imm6_sext : rt_val;
+    wire [15:0] alu_a = alu_b_imm ? rd_val : rs_val; // CMPI: Rd, imm
+    wire [15:0] alu_b = alu_b_imm ? imm16 : rt_val;
     wire [15:0] alu_y;
 
     alu u_alu (
-        .a  (rs_val),
+        .a  (alu_a),
         .b  (alu_b),
         .op (alu_op),
         .y  (alu_y)
     );
 
-    // --- Data RAM ---
-    assign ram_addr  = alu_y[5:0];
-    assign ram_wdata = rt_val;
-    assign ram_we    = mem_we & ~rst & ~halt_int;
+    // --- Память / MMIO ---
+    assign mem_addr  = rs_val[7:0];
+    assign mem_wdata = rd_val;
+    assign mem_we    = mem_we_c & ~rst & ~halted_r & ~wait_busy;
+    assign mem_re    = mem_re_c & ~rst & ~halted_r & ~wait_busy;
 
     // --- Мультиплексор записи в RF ---
-    assign wd_data = (wd_sel == 2'b01) ? imm9_sext :
-                     (wd_sel == 2'b10) ? ram_rdata : alu_y;
+    assign wd_data = (wd_sel == 2'b01) ? imm16 :
+                     (wd_sel == 2'b10) ? mem_rdata : alu_y;
 
-    // --- Выбор следующего PC ---
-    wire branch_taken = (is_branch_eq && (rs_br_val == rs_val)) ||
-                        (is_branch_ne && (rs_br_val != rs_val));
-    // rs_br_val = regs[f_rd] (поле [11:9]), rs_val = regs[f_rs] (поле [8:6])
+    // --- Сравнение и ветвления ---
+    wire cmp_eq = (alu_a == alu_b);
+    wire cmp_lt = ($signed(alu_a) < $signed(alu_b));
+    wire branch_taken = (is_bz  &&  z_flag) ||
+                        (is_bne && !z_flag) ||
+                        (is_blt &&  lt_flag) ||
+                        (is_bge && !lt_flag);
 
-    assign pc_next = halt_int   ? pc :
-                     is_jump    ? jmp_addr :
-                     branch_taken ? (pc + 8'd1 + off_sext[7:0]) :
-                                    (pc + 8'd1);
+    // --- Следующее состояние ---
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            pc        <= 9'd0;
+            halted_r  <= 1'b0;
+            wait_busy <= 1'b0;
+            wait_cnt  <= 18'd0;
+            z_flag    <= 1'b0;
+            lt_flag   <= 1'b0;
+        end else if (halted_r) begin
+            // остановлен навсегда
+        end else if (wait_busy) begin
+            if (wait_cnt == 18'd1)
+                wait_busy <= 1'b0;
+            else
+                wait_cnt <= wait_cnt - 18'd1;
+        end else begin
+            if (set_flags) begin
+                z_flag  <= cmp_eq;
+                lt_flag <= cmp_lt;
+            end
 
-    always @(posedge clk) begin
-        if (rst)
-            pc <= 8'h00;
-        else
-            pc <= pc_next;
+            if (is_halt) begin
+                halted_r <= 1'b1;
+            end else if (is_wait) begin
+                pc <= pc + 9'd1;
+                if (imm18 != 18'd0) begin
+                    wait_busy <= 1'b1;
+                    wait_cnt  <= imm18;
+                end
+            end else if (is_jump || branch_taken) begin
+                pc <= target;
+            end else begin
+                pc <= pc + 9'd1;
+            end
+        end
     end
 endmodule

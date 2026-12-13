@@ -1,5 +1,6 @@
-// Регистровый файл: 8 x 16 бит, 3 комбинаторных порта чтения
-// R0 аппаратно равен 0: сброс обнуляет всё, запись в адрес 0 игнорируется
+`timescale 1ns / 1ps
+// Регистровый файл: 8 x 16 бит (R0..R7), три комбинаторных порта чтения.
+// R0 не является аппаратным нулём — в программе он используется как указатель.
 module regfile (
     input  wire        clk,
     input  wire        rst,
@@ -16,11 +17,11 @@ module regfile (
     reg [15:0] regs [0:7];
     integer i;
 
-    always @(posedge clk) begin
+    always @(posedge clk or posedge rst) begin
         if (rst) begin
             for (i = 0; i < 8; i = i + 1)
                 regs[i] <= 16'h0000;
-        end else if (we && (waddr != 3'd0)) begin
+        end else if (we) begin
             regs[waddr] <= wdata;
         end
     end

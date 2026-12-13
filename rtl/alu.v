@@ -1,21 +1,34 @@
-// ALU: арифметико-логическое устройство, 16 бит
-// op совпадает с полем opcode инструкции
+`timescale 1ns / 1ps
+// ALU: арифметико-логическое устройство, 16 бит.
+// op — 5-битный код операции (совпадает с полем opcode инструкции).
+// Флаги Z/LT формируются в cpu_core по результату CMP/CMPI.
 module alu (
     input  wire [15:0] a,
     input  wire [15:0] b,
-    input  wire [3:0]  op,
+    input  wire [4:0]  op,
     output reg  [15:0] y
 );
+    localparam OP_ADD = 5'd3;
+    localparam OP_SHL = 5'd4;
+    localparam OP_SHR = 5'd5;
+    localparam OP_CMP = 5'd6;
+    localparam OP_SUB = 5'd7;
+    localparam OP_AND = 5'd8;
+    localparam OP_OR  = 5'd9;
+    localparam OP_XOR = 5'd10;
+    localparam OP_NOT = 5'd11;
+
     always @* begin
         case (op)
-            4'b0001: y = a + b;              // ADD
-            4'b0010: y = a - b;              // SUB
-            4'b0011: y = a & b;              // AND
-            4'b0100: y = a | b;              // OR
-            4'b0101: y = a ^ b;              // XOR
-            4'b0110: y = ~a;                 // NOT
-            4'b0111: y = a << b[3:0];        // SHL
-            4'b1000: y = a >> b[3:0];        // SHR
+            OP_ADD: y = a + b;
+            OP_SUB: y = a - b;
+            OP_AND: y = a & b;
+            OP_OR:  y = a | b;
+            OP_XOR: y = a ^ b;
+            OP_NOT: y = ~a;
+            OP_SHL: y = a << b[3:0];
+            OP_SHR: y = a >> b[3:0];
+            OP_CMP: y = a - b;       // используется только для флагов
             default: y = 16'h0000;
         endcase
     end

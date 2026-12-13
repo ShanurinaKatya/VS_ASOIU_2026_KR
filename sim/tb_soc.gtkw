@@ -1,56 +1,52 @@
 [*]
 [*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
-[*] Mon Nov 23 18:20:26 2026
+[*] Morse Code Generator — kurBC
 [*]
 [dumpfile] "/home/ekaterina/bmstu/kurBC/sim/tb_soc.vcd"
-[dumpfile_mtime] "Mon Nov 23 18:05:19 2026"
-[dumpfile_size] 64144
 [savefile] "/home/ekaterina/bmstu/kurBC/sim/tb_soc.gtkw"
 [timestart] 0
-[size] 1000 600
+[size] 1200 700
 [pos] -1 -1
 *-19.119398 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [sst_width] 297
-[signals_width] 150
+[signals_width] 180
 [sst_expanded] 1
-[sst_vpaned_height] 157
+[sst_vpaned_height] 170
 @28
 tb_soc.clk
 tb_soc.rst
 tb_soc.halted
+tb_soc.led
 @22
-tb_soc.dut.u_cpu.pc[7:0]
-tb_soc.dut.u_cpu.rom_data[15:0]
-tb_soc.dut.u_cpu.opcode[3:0]
-tb_soc.dut.u_cpu.rs_val[15:0]
-tb_soc.dut.u_cpu.rt_val[15:0]
-tb_soc.dut.u_cpu.alu_y[15:0]
-tb_soc.dut.u_cpu.wd_data[15:0]
+tb_soc.dut.u_cpu.pc[8:0]
+tb_soc.dut.u_cpu.rom_data[31:0]
+tb_soc.dut.u_cpu.opcode[4:0]
+tb_soc.dut.u_cpu.f_rd[2:0]
+tb_soc.dut.u_cpu.f_rs[2:0]
+tb_soc.dut.u_cpu.f_rt[2:0]
+tb_soc.dut.u_cpu.imm18[17:0]
 @28
 tb_soc.dut.u_cpu.reg_we
-@22
-tb_soc.dut.u_cpu.ram_addr[5:0]
-tb_soc.dut.u_cpu.ram_wdata[15:0]
-@28
-tb_soc.dut.u_cpu.ram_we
-tb_soc.dut.u_cpu.branch_taken
+tb_soc.dut.u_cpu.mem_we
+tb_soc.dut.u_cpu.set_flags
+tb_soc.dut.u_cpu.z_flag
+tb_soc.dut.u_cpu.lt_flag
+tb_soc.dut.u_cpu.wait_busy
 tb_soc.dut.u_cpu.is_halt
 @22
-tb_soc.ram0[15:0]
-tb_soc.ram1[15:0]
-tb_soc.ram2[15:0]
-tb_soc.ram3[15:0]
-tb_soc.ram4[15:0]
-tb_soc.ram5[15:0]
-tb_soc.ram6[15:0]
-tb_soc.ram7[15:0]
-tb_soc.ram8[15:0]
-tb_soc.ram9[15:0]
-tb_soc.ram10[15:0]
-tb_soc.ram11[15:0]
-tb_soc.ram12[15:0]
-tb_soc.ram13[15:0]
-tb_soc.ram14[15:0]
-tb_soc.ram15[15:0]
+tb_soc.dut.u_cpu.wait_cnt[17:0]
+tb_soc.dut.u_cpu.rs_val[15:0]
+tb_soc.dut.u_cpu.rt_val[15:0]
+tb_soc.dut.u_cpu.rd_val[15:0]
+tb_soc.dut.u_cpu.alu_y[15:0]
+tb_soc.dut.u_cpu.wd_data[15:0]
+tb_soc.dut.u_cpu.mem_addr[7:0]
+tb_soc.dut.u_cpu.mem_wdata[15:0]
+tb_soc.ram_msg0[15:0]
+tb_soc.ram_msg1[15:0]
+tb_soc.ram_msg2[15:0]
+tb_soc.ram_msg3[15:0]
+tb_soc.ram_morse_O[15:0]
+tb_soc.ram_morse_S[15:0]
 [pattern_trace] 1
 [pattern_trace] 0
