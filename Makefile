@@ -1,32 +1,37 @@
-RTL = rtl/alu.v rtl/regfile.v rtl/control_unit.v rtl/rom.v rtl/ram.v rtl/cpu_core.v rtl/soc_top.v
-TB  = tb/tb_soc.v
+SHELL := /bin/bash
+RTL = $(wildcard rtl/*.v)
+COCOTB_MAKEFILES := $(shell cocotb-config --makefiles 2>/dev/null)
+INTERACTIVE_SOURCES = $(abspath $(RTL)) $(abspath tb/tb_interactive.v)
 
-ASM     = python3 tools/asm.py sw/prog.asm
-ROM     = sw/prog.hex
-RAM     = sw/ram.hex
-LISTING = sw/listing.txt
-HAND    = sw/prog_hand.hex
+.PHONY: asm sim interactive test-interactive compare wave synth clean
 
-.PHONY: asm compare sim wave clean
+asm:
+	python3 tools/asm.py sw/prog.asm
 
-asm: $(ROM) $(RAM) $(LISTING)
-
-$(ROM) $(RAM) $(LISTING): sw/prog.asm tools/asm.py
-	$(ASM)
-
-compare:
-	python3 tools/asm.py sw/prog_original.asm -o /tmp/morse_original.hex --ram /tmp/morse_original_ram.hex --listing /tmp/morse_original_listing.txt
-	@diff -u /tmp/morse_original.hex $(HAND) && echo "OK: $(ROM) и $(HAND) идентичны"
-
-sim: asm sim/tb_soc.vvp
+sim: asm
+	mkdir -p sim
+	iverilog -g2012 -s tb_soc -o sim/tb_soc.vvp $(RTL) tb/tb_soc.v
 	vvp sim/tb_soc.vvp
 
-sim/tb_soc.vvp: $(RTL) $(TB) $(ROM) $(RAM)
-	iverilog -g2005 -o $@ $(RTL) $(TB)
+interactive: asm
+	@test -n "$(COCOTB_MAKEFILES)" || (echo "cocotb-config не найден: активируйте .venv"; exit 1)
+	PYTHONPATH=$(CURDIR)/tb $(MAKE) -f $(COCOTB_MAKEFILES)/Makefile.sim SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb_interactive MODULE=interactive VERILOG_SOURCES="$(INTERACTIVE_SOURCES)"
+
+test-interactive: asm
+	@test -n "$(COCOTB_MAKEFILES)" || (echo "cocotb-config не найден: активируйте .venv"; exit 1)
+	SDL_VIDEODRIVER=dummy REACTION_AUTOTEST=1 PYTHONPATH=$(CURDIR)/tb timeout 180 $(MAKE) -f $(COCOTB_MAKEFILES)/Makefile.sim SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb_interactive MODULE=interactive VERILOG_SOURCES="$(INTERACTIVE_SOURCES)"
+
+compare: asm
+	@diff -u sw/prog.hex sw/prog_hand.hex && echo "OK: sw/prog.hex == sw/prog_hand.hex"
 
 wave: sim
-	gtkwave -a sim/tb_soc.gtkw sim/tb_soc.vcd &
+	gtkwave sim/tb_soc.vcd sim/tb_soc.gtkw &
+
+synth: asm
+	mkdir -p synth
+	set -o pipefail; yosys -p "read_verilog -sv $(RTL); synth -top soc_top; stat" | tee synth/yosys_stat.txt
+	set -o pipefail; yosys -p "read_verilog -sv $(RTL); synth_xilinx -top soc_top; stat" | tee synth/xilinx_stat.txt
 
 clean:
-	rm -f sim/tb_soc.vvp sim/tb_soc.vcd
-	rm -rf tools/__pycache__
+	rm -rf sim_build __pycache__ tb/__pycache__ results.xml
+	rm -f sim/tb_soc.vvp sim/tb_soc.vcd synth/*.json

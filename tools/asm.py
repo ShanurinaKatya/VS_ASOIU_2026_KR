@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ассемблер для процессорного ядра kurBC (вариант Morse Code Generator).
+"""Ассемблер для процессорного ядра kurBC (вариант Reaction Tester).
 
 Поддерживает:
   * метки (label:), комментарии (; // #), пустые строки;
@@ -41,6 +41,7 @@ OPCODES = {
     "JUMP":  18,
     "WAIT":  19,
     "HALT":  20,
+    "HIGH_RES_TICK": 21,
 }
 
 R_TYPE = {"ADD", "SHL", "SHR", "SUB", "AND", "OR", "XOR"}
@@ -253,6 +254,11 @@ def encode(op, rd=0, rs=0, rt=0, imm=0) -> int:
 
 def encode_instruction(mnem, ops, ev, where):
     mnem = mnem.upper()
+
+    if mnem == "HIGH_RES_TICK":
+        if len(ops) != 1:
+            raise AsmError(f"{where}: HIGH_RES_TICK Rd")
+        return encode(21, rd=parse_reg(ops[0], where))
 
     if mnem == "NOP":
         if ops:
@@ -492,7 +498,7 @@ class Assembler:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Ассемблер kurBC (Morse Code Generator)")
+    ap = argparse.ArgumentParser(description="Ассемблер kurBC (Reaction Tester)")
     ap.add_argument("source", help="исходный файл .asm")
     ap.add_argument("-o", "--rom", help="выходной ROM-файл (по умолчанию <stem>.hex)")
     ap.add_argument("--ram", help="выходной RAM-файл (по умолчанию ram.hex)")

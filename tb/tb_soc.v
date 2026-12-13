@@ -1,238 +1,142 @@
-// Тестбенч Morse Code Generator.
-// 1) загружает sw/prog.hex (ROM) и sw/ram.hex (RAM);
-// 2) снимает асинхронный сброс и ждёт HALT;
-// 3) собирает все переключения LED и сверяет последовательность
-//    ON/OFF-интервалов с эталоном для строки "SOS";
-// 4) проверяет загруженную строку и таблицу Морзе в RAM;
-// 5) пишет VCD для GTKWave.
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
+// Автоматическая проверка Reaction Tester.
+// 1) сброс и запуск программы;
+// 2) три раунда: обычная реакция, худший результат, лучший результат;
+// 3) проверка лучшего результата, регистров R4/R5 и семисегментного выхода;
+// 4) проверка отмены попытки ранним нажатием;
+// 5) запись VCD для GTKWave.
 module tb_soc;
-    // Базовые длительности (в тактах) из задания варианта.
-    localparam integer DOT_WAIT    = 97;
-    localparam integer DASH_WAIT   = 296;
-    localparam integer INTRA_WAIT  = 89;
-    localparam integer LETTER_WAIT = 159;
-    localparam integer WORD_WAIT   = 400;
+reg clk=0,rst=1,button=0; wire halted,led; wire [31:0] best; wire [55:0] segments;
+soc_top dut(clk,rst,button,halted,led,best,segments);
+always #500 clk=~clk;
 
-    // Фактические длительности с учётом тактов выборки/ветвлений.
-    localparam integer ON_DOT     = DOT_WAIT + 3;      // 7
-    localparam integer ON_DASH    = DASH_WAIT + 4;     // 16
-    localparam integer OFF_INTRA  = INTRA_WAIT + 11;   // 15
-    localparam integer OFF_LETTER = LETTER_WAIT + 126;  // 51
+function [6:0] digit; input [3:0] n; begin case(n)
+0:digit=7'h3f;1:digit=7'h06;2:digit=7'h5b;3:digit=7'h4f;4:digit=7'h66;5:digit=7'h6d;6:digit=7'h7d;7:digit=7'h07;8:digit=7'h7f;9:digit=7'h6f;default:digit=0;endcase end endfunction
 
-    localparam integer CLK_PERIOD    = 10;
-    localparam integer TIMEOUT       = 20000;
-    localparam integer MAX_INTERVALS = 64;
-    localparam integer EXP_COUNT     = 17;             // 9 ON + 8 OFF
+// Повторяет аппаратное формирование 56-битного выхода, включая
+// гашение незначащих старших нулей.
+function [55:0] make_segments; input [31:0] v; integer k; reg [31:0] d;
+begin
+ make_segments=56'b0;
+ if(v!=32'hFFFFFFFF) begin
+  d=v;
+  for(k=0;k<8;k=k+1) begin
+   if(k==0 || d!=0) make_segments[k*7 +: 7]=digit(d%10);
+   else             make_segments[k*7 +: 7]=7'b0;
+   d=d/10;
+  end
+ end
+end
+endfunction
 
-    reg clk = 1'b0;
-    reg rst = 1'b1;
-    wire halted;
-    wire led;
+task press; input integer hold; begin
+ button=1; repeat(hold) @(negedge clk); button=0; repeat(30) @(negedge clk);
+end endtask
 
-    soc_top #(
-        .ROM_FILE("sw/prog.hex"),
-        .RAM_FILE("sw/ram.hex")
-    ) dut (
-        .clk    (clk),
-        .rst    (rst),
-        .halted (halted),
-        .led    (led)
-    );
+task release_button; begin
+ button=0; repeat(100) @(negedge clk);
+end endtask
 
-    always #(CLK_PERIOD / 2) clk = ~clk;
+integer errors=0;
+integer i;
+reg [31:0] best1,best3;
+reg early_ok;
 
-    // --- Сбор интервалов LED ---
-    integer cap_level  [0:MAX_INTERVALS-1];
-    integer cap_cycles [0:MAX_INTERVALS-1];
-    integer cap_count;
-    integer last_time;
-    integer dur;
-    reg     started;
-    reg     prev_led;
-    reg     cap_overflow;
+initial begin
+ $dumpfile("sim/tb_soc.vcd");
+ // Дамп только ключевых узлов (без массивов RAM/ROM и без счётчика tick,
+ // который меняется каждый такт). Раунд 1 и раунд 3 включаются отдельно.
+ $dumpvars(0, tb_soc.clk, tb_soc.rst, tb_soc.button, tb_soc.led,
+              tb_soc.halted, tb_soc.best, tb_soc.segments);
+ $dumpvars(0, tb_soc.dut.capture, tb_soc.dut.valid, tb_soc.dut.bcd_digits);
+ $dumpvars(0, tb_soc.dut.u_cpu.pc, tb_soc.dut.u_cpu.opcode,
+              tb_soc.dut.u_cpu.mem_addr, tb_soc.dut.u_cpu.mem_we,
+              tb_soc.dut.u_cpu.mem_wdata, tb_soc.dut.u_cpu.mem_rdata,
+              tb_soc.dut.u_cpu.wait_busy, tb_soc.dut.u_cpu.z_flag,
+              tb_soc.dut.u_cpu.lt_flag);
 
-    always @(led) begin
-        if (!rst) begin
-            if (!started) begin
-                if (led) begin
-                    started   = 1'b1;
-                    last_time = $time;
-                    prev_led  = 1'b1;
-                end
-            end else begin
-                dur = ($time - last_time) / CLK_PERIOD;
-                if (cap_count < MAX_INTERVALS) begin
-                    cap_level[cap_count]  = prev_led;
-                    cap_cycles[cap_count] = dur;
-                    cap_count = cap_count + 1;
-                end else begin
-                    cap_overflow = 1'b1;
-                end
-                last_time = $time;
-                prev_led  = led;
-            end
-        end
-    end
+ repeat(4) @(negedge clk); rst=0;
+ repeat(20) @(negedge clk);
 
-    // --- Эталон: "SOS" ---
-    // . = 0, - = 1; ON-интервалы чередуются с OFF-интервалами.
-    integer exp_level  [0:EXP_COUNT-1];
-    integer exp_cycles [0:EXP_COUNT-1];
+ // ---------- Раунд 1: эталонная реакция 12345 тактов ----------
+ press(20);
+ wait(led);
+ repeat(12345) @(negedge clk);
+ button=1;
+ wait(!led);
+ repeat(200) @(negedge clk);
+ best1=best;
+ $display("round1 best=%0d",best1);
+ if(best1<12340 || best1>12355) begin
+  $display("FAIL: round1 best=%0d, ожидалось ~12346",best1); errors=errors+1;
+ end
+ if(segments!==make_segments(best1)) begin
+  $display("FAIL: segments=%h, ожидалось %h",segments,make_segments(best1)); errors=errors+1;
+ end
+ if(dut.u_cpu.u_rf.regs[4]!==best1[15:0] || dut.u_cpu.u_rf.regs[5]!==best1[31:16]) begin
+  $display("FAIL: R4/R5=%h/%h, best=%h",dut.u_cpu.u_rf.regs[4],dut.u_cpu.u_rf.regs[5],best1); errors=errors+1;
+ end
+ release_button;
+ $dumpoff;
 
-    // --- Эталон таблицы Морзе (36 слов A..Z, 0..9) ---
-    reg [15:0] exp_morse [0:35];
-    reg [15:0] exp_msg   [0:3];
+ // ---------- Раунд 2: худший результат не должен обновить best ----------
+ press(20);
+ wait(led);
+ repeat(20000) @(negedge clk);
+ button=1;
+ wait(!led);
+ repeat(200) @(negedge clk);
+ $display("round2 best=%0d",best);
+ if(best!==best1) begin
+  $display("FAIL: худший результат изменил best: %0d -> %0d",best1,best); errors=errors+1;
+ end
+ release_button;
 
-    integer i;
-    integer errors;
+ // ---------- Раунд 3: лучший результат должен обновиться ----------
+ $dumpon;
+ press(20);
+ wait(led);
+ repeat(5000) @(negedge clk);
+ button=1;
+ wait(!led);
+ repeat(200) @(negedge clk);
+ best3=best;
+ $display("round3 best=%0d",best3);
+ if(best3>=best1 || best3<4980 || best3>5040) begin
+  $display("FAIL: round3 best=%0d, ожидалось ~5001",best3); errors=errors+1;
+ end
+ if(segments!==make_segments(best3)) begin
+  $display("FAIL: segments=%h, ожидалось %h",segments,make_segments(best3)); errors=errors+1;
+ end
+ if(dut.u_cpu.u_rf.regs[4]!==best3[15:0] || dut.u_cpu.u_rf.regs[5]!==best3[31:16]) begin
+  $display("FAIL: R4/R5=%h/%h, best=%h",dut.u_cpu.u_rf.regs[4],dut.u_cpu.u_rf.regs[5],best3); errors=errors+1;
+ end
+ release_button;
+ $dumpoff;
 
-    initial begin
-        // Эталонные интервалы: S(...) O(---) S(...)
-        exp_level[0]  = 1; exp_cycles[0]  = ON_DOT;    // S: точка
-        exp_level[1]  = 0; exp_cycles[1]  = OFF_INTRA;
-        exp_level[2]  = 1; exp_cycles[2]  = ON_DOT;    // S: точка
-        exp_level[3]  = 0; exp_cycles[3]  = OFF_INTRA;
-        exp_level[4]  = 1; exp_cycles[4]  = ON_DOT;    // S: точка
-        exp_level[5]  = 0; exp_cycles[5]  = OFF_LETTER;
-        exp_level[6]  = 1; exp_cycles[6]  = ON_DASH;   // O: тире
-        exp_level[7]  = 0; exp_cycles[7]  = OFF_INTRA;
-        exp_level[8]  = 1; exp_cycles[8]  = ON_DASH;   // O: тире
-        exp_level[9]  = 0; exp_cycles[9]  = OFF_INTRA;
-        exp_level[10] = 1; exp_cycles[10] = ON_DASH;   // O: тире
-        exp_level[11] = 0; exp_cycles[11] = OFF_LETTER;
-        exp_level[12] = 1; exp_cycles[12] = ON_DOT;    // S: точка
-        exp_level[13] = 0; exp_cycles[13] = OFF_INTRA;
-        exp_level[14] = 1; exp_cycles[14] = ON_DOT;    // S: точка
-        exp_level[15] = 0; exp_cycles[15] = OFF_INTRA;
-        exp_level[16] = 1; exp_cycles[16] = ON_DOT;    // S: точка
+ // ---------- Раунд 4: раннее нажатие отменяет попытку ----------
+ press(20);
+ repeat(5000) @(negedge clk);
+ button=1; repeat(3000) @(negedge clk); button=0;
+ early_ok=1;
+ for(i=0;i<700000;i=i+1) begin
+  @(negedge clk);
+  if(led) early_ok=0;
+ end
+ if(!early_ok) begin
+  $display("FAIL: раннее нажатие не отменило попытку (LED загорелся)"); errors=errors+1;
+ end
+ if(best!==best3) begin
+  $display("FAIL: раннее нажатие изменило best: %0d -> %0d",best3,best); errors=errors+1;
+ end
+ if(led) begin
+  $display("FAIL: LED остался включённым"); errors=errors+1;
+ end
 
-        exp_msg[0] = 16'h0053;  // 'S'
-        exp_msg[1] = 16'h004F;  // 'O'
-        exp_msg[2] = 16'h0053;  // 'S'
-        exp_msg[3] = 16'h0000;  // терминатор
+ if(errors==0) $display("PASS best1=%0d best3=%0d",best1,best3);
+ else $fatal(1,"FAIL errors=%0d",errors);
+ $finish;
+end
 
-        exp_morse[0]  = 16'h0022; exp_morse[1]  = 16'h0014; // A B
-        exp_morse[2]  = 16'h0054; exp_morse[3]  = 16'h0013; // C D
-        exp_morse[4]  = 16'h0001; exp_morse[5]  = 16'h0044; // E F
-        exp_morse[6]  = 16'h0033; exp_morse[7]  = 16'h0004; // G H
-        exp_morse[8]  = 16'h0002; exp_morse[9]  = 16'h00E4; // I J
-        exp_morse[10] = 16'h0053; exp_morse[11] = 16'h0024; // K L
-        exp_morse[12] = 16'h0032; exp_morse[13] = 16'h0012; // M N
-        exp_morse[14] = 16'h0073; exp_morse[15] = 16'h0064; // O P
-        exp_morse[16] = 16'h00B4; exp_morse[17] = 16'h0023; // Q R
-        exp_morse[18] = 16'h0003; exp_morse[19] = 16'h0011; // S T
-        exp_morse[20] = 16'h0043; exp_morse[21] = 16'h0084; // U V
-        exp_morse[22] = 16'h0063; exp_morse[23] = 16'h0094; // W X
-        exp_morse[24] = 16'h00D4; exp_morse[25] = 16'h0034; // Y Z
-        exp_morse[26] = 16'h01F5; exp_morse[27] = 16'h01E5; // 0 1
-        exp_morse[28] = 16'h01C5; exp_morse[29] = 16'h0185; // 2 3
-        exp_morse[30] = 16'h0105; exp_morse[31] = 16'h0005; // 4 5
-        exp_morse[32] = 16'h0015; exp_morse[33] = 16'h0035; // 6 7
-        exp_morse[34] = 16'h0075; exp_morse[35] = 16'h00F5; // 8 9
-
-        cap_count    = 0;
-        started      = 1'b0;
-        prev_led     = 1'b0;
-        last_time    = 0;
-        cap_overflow = 1'b0;
-    end
-
-    // Проводы для отображения в GTKWave (массивы VCD не показывает).
-    wire [15:0] ram_msg0  = dut.u_ram.mem[16'h0000];
-    wire [15:0] ram_msg1  = dut.u_ram.mem[16'h0001];
-    wire [15:0] ram_msg2  = dut.u_ram.mem[16'h0002];
-    wire [15:0] ram_msg3  = dut.u_ram.mem[16'h0003];
-    wire [15:0] ram_morse_O = dut.u_ram.mem[16'h008E]; // 'O' = 0x73
-    wire [15:0] ram_morse_S = dut.u_ram.mem[16'h0092]; // 'S' = 0x03
-
-    initial begin
-        $dumpfile("sim/tb_soc.vcd");
-        $dumpvars(0, tb_soc);
-
-        repeat (4) @(posedge clk);
-        @(negedge clk);
-        rst = 1'b0;
-
-        // Ожидание HALT с защитой от зависания.
-        for (i = 0; i < TIMEOUT && !halted; i = i + 1)
-            @(posedge clk);
-
-        @(negedge clk); // дать завершиться всем переходам LED
-
-        if (!halted) begin
-            $display("=====================================================");
-            $display(" FAIL: нет HALT за %0d тактов", TIMEOUT);
-            $display("=====================================================");
-            $finish;
-        end
-
-        errors = 0;
-
-        // --- Проверка .data в RAM ---
-        for (i = 0; i < 4; i = i + 1) begin
-            if (dut.u_ram.mem[i] !== exp_msg[i]) begin
-                $display(" FAIL: RAM[%0d]=%h, ожидалось %h",
-                         i, dut.u_ram.mem[i], exp_msg[i]);
-                errors = errors + 1;
-            end
-        end
-        for (i = 0; i < 36; i = i + 1) begin
-            if (dut.u_ram.mem[16'h0080 + i] !== exp_morse[i]) begin
-                $display(" FAIL: таблица Морзе [%0d]=%h, ожидалось %h",
-                         i, dut.u_ram.mem[16'h0080 + i], exp_morse[i]);
-                errors = errors + 1;
-            end
-        end
-
-        // --- Проверка LED-паттерна ---
-        $display("=====================================================");
-        $display(" Morse Code Generator: строка \"SOS\"");
-        $display(" база: точка=%0d, тире=%0d, gap=%0d, буква=%0d, слово=%0d тактов",
-                 DOT_WAIT, DASH_WAIT, INTRA_WAIT, LETTER_WAIT, WORD_WAIT);
-        $display(" i  LED  измерено  ожидалось");
-        $display(" -- ---  --------  ---------");
-
-        if (cap_overflow) begin
-            $display(" FAIL: переполнен буфер интервалов");
-            errors = errors + 1;
-        end
-
-        if (cap_count != EXP_COUNT) begin
-            $display(" FAIL: интервалов %0d, ожидалось %0d",
-                     cap_count, EXP_COUNT);
-            errors = errors + 1;
-        end
-
-        for (i = 0; i < EXP_COUNT && i < cap_count; i = i + 1) begin
-            $display(" %2d   %s    %6d      %6d",
-                     i,
-                     cap_level[i] ? "ON " : "OFF",
-                     cap_cycles[i], exp_cycles[i]);
-            if (cap_level[i] !== exp_level[i] || cap_cycles[i] !== exp_cycles[i])
-                errors = errors + 1;
-        end
-
-        if (led !== 1'b0) begin
-            $display(" FAIL: после HALT LED=%b, ожидался 0", led);
-            errors = errors + 1;
-        end
-
-        $display("-----------------------------------------------------");
-        if (errors == 0)
-            $display(" PASS: LED-паттерн \"SOS\" и таблица Морзе корректны");
-        else
-            $display(" FAIL: ошибок = %0d", errors);
-        $display("=====================================================");
-        $finish;
-    end
-
-    // Трассировка инструкций для отчёта / отладки.
-    always @(posedge clk) begin
-        if (!rst && !halted)
-            $display("t=%0t PC=%0d instr=%h op=%0d led=%b wait=%b cnt=%0d",
-                     $time, dut.u_cpu.pc, dut.u_cpu.rom_data,
-                     dut.u_cpu.opcode, led, dut.u_cpu.wait_busy,
-                     dut.u_cpu.wait_cnt);
-    end
+initial begin #10000000000; $fatal(1,"timeout"); end
 endmodule

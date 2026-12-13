@@ -5,6 +5,7 @@
 module cpu_core (
     input  wire        clk,
     input  wire        rst,
+    input wire [15:0] captured_tick,
     output wire        halted,
     // интерфейс Instruction ROM
     output wire [8:0]  rom_addr,
@@ -69,7 +70,7 @@ module cpu_core (
     wire [15:0] rs_val, rt_val, rd_val;
     wire [15:0] wd_data;
 
-    wire rf_we = reg_we & ~rst & ~halted_r & ~wait_busy;
+    wire rf_we = (reg_we | (opcode == 5'd21)) & ~rst & ~halted_r & ~wait_busy;
 
     regfile u_rf (
         .clk    (clk),
@@ -104,7 +105,7 @@ module cpu_core (
     assign mem_re    = mem_re_c & ~rst & ~halted_r & ~wait_busy;
 
     // --- Мультиплексор записи в RF ---
-    assign wd_data = (wd_sel == 2'b01) ? imm16 :
+    assign wd_data = (opcode == 5'd21) ? captured_tick : (wd_sel == 2'b01) ? imm16 :
                      (wd_sel == 2'b10) ? mem_rdata : alu_y;
 
     // --- Сравнение и ветвления ---

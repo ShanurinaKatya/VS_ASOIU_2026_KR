@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# cocotb / симуляция
+sim_build/
+results.xml
+sim/*.vvp
+sim/*.vcd
+
+# синтез: тяжёлые промежуточные netlist-файлы
+synth/*.json
