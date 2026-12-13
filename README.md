@@ -262,6 +262,11 @@ make wave
 `ram_we` пульсирует, `ram_addr` последовательно проходит 0…15, а `ram_wdata`
 принимает значения битов числа `0xACE1`.
 
+Логический синтез:
+```bash
+yosys -p "read_verilog rtl/alu.v rtl/regfile.v rtl/control_unit.v rtl/rom.v rtl/ram.v rtl/cpu_core.v rtl/soc_top.v; synth_ice40 -top soc_top"
+```
+
 ### Шаг 3. Полная пересборка с нуля
 
 ```bash
