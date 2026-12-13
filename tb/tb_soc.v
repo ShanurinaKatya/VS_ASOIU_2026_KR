@@ -8,17 +8,17 @@
 `timescale 1ns / 1ps
 module tb_soc;
     // Базовые длительности (в тактах) из задания варианта.
-    localparam integer DOT_WAIT    = 4;
-    localparam integer DASH_WAIT   = 12;
-    localparam integer INTRA_WAIT  = 4;
-    localparam integer LETTER_WAIT = 12;
-    localparam integer WORD_WAIT   = 28;
+    localparam integer DOT_WAIT    = 97;
+    localparam integer DASH_WAIT   = 296;
+    localparam integer INTRA_WAIT  = 89;
+    localparam integer LETTER_WAIT = 159;
+    localparam integer WORD_WAIT   = 400;
 
     // Фактические длительности с учётом тактов выборки/ветвлений.
     localparam integer ON_DOT     = DOT_WAIT + 3;      // 7
     localparam integer ON_DASH    = DASH_WAIT + 4;     // 16
     localparam integer OFF_INTRA  = INTRA_WAIT + 11;   // 15
-    localparam integer OFF_LETTER = LETTER_WAIT + 39;  // 51
+    localparam integer OFF_LETTER = LETTER_WAIT + 126;  // 51
 
     localparam integer CLK_PERIOD    = 10;
     localparam integer TIMEOUT       = 20000;

@@ -24,6 +24,13 @@ loop:
         CMPI R1, SPACE
         BZ   word_gap           ; пробел — межсловный интервал
 
+        CMPI R1, 97
+        BLT upper_ready
+        CMPI R1, 123
+        BGE upper_ready
+        LI R2, 32
+        SUB R1, R1, R2
+upper_ready:
         ; --- проверка: заглавная латинская буква A..Z ---
         LI   R2, 'A'
         SUB  R2, R1, R2         ; R2 = ch - 'A'
@@ -71,25 +78,25 @@ emit:
         BZ   dot
         LI   R6, 1
         STORE R6, [R7]          ; LED = 1 (включить, тире)
-        WAIT 12                 ; тире
+        WAIT 296                 ; тире
         JUMP led_off
 dot:
         LI   R6, 1
         STORE R6, [R7]          ; LED = 1 (включить, точка)
-        WAIT 4                  ; точка
+        WAIT 97                  ; точка
 
 led_off:
         LI   R6, 0
         STORE R6, [R7]          ; LED = 0 (выключить)
-        WAIT 4                  ; внутрисимвольный интервал
+        WAIT 89                  ; внутрисимвольный интервал
         JUMP emit
 
 done_c:
-        WAIT 12                 ; межбуквенный интервал
+        WAIT 159                 ; межбуквенный интервал
         JUMP loop
 
 word_gap:
-        WAIT 28                 ; межсловный интервал
+        WAIT 400                 ; межсловный интервал
         JUMP loop
 
 done:

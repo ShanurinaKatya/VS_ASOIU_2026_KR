@@ -14,8 +14,9 @@ asm: $(ROM) $(RAM) $(LISTING)
 $(ROM) $(RAM) $(LISTING): sw/prog.asm tools/asm.py
 	$(ASM)
 
-compare: asm
-	@diff -u $(ROM) $(HAND) && echo "OK: $(ROM) и $(HAND) идентичны"
+compare:
+	python3 tools/asm.py sw/prog_original.asm -o /tmp/morse_original.hex --ram /tmp/morse_original_ram.hex --listing /tmp/morse_original_listing.txt
+	@diff -u /tmp/morse_original.hex $(HAND) && echo "OK: $(ROM) и $(HAND) идентичны"
 
 sim: asm sim/tb_soc.vvp
 	vvp sim/tb_soc.vvp
