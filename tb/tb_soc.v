@@ -43,7 +43,7 @@ module tb_soc;
         $dumpvars(0, tb_soc);
 
         repeat (4) @(posedge clk);
-        rst = 1'b0;
+        @(negedge clk); rst = 1'b0;
 
         // ожидание завершения с защитой от зависания
         for (i = 0; i < 5000 && !halted; i = i + 1)

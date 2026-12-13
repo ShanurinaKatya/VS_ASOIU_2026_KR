@@ -7,6 +7,7 @@ sim: sim/tb_soc.vvp
 	vvp sim/tb_soc.vvp
 
 sim/tb_soc.vvp: $(RTL) $(TB) sw/rom.mem
+	mkdir -p sim
 	iverilog -g2005 -o $@ $(RTL) $(TB)
 
 wave: sim

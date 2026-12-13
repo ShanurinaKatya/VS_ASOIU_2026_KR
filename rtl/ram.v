@@ -8,6 +8,8 @@ module ram (
 );
     reg [15:0] mem [0:63];
 
+    initial $readmemh("sw/input.hex", mem);
+
     assign rdata = mem[addr];
 
     always @(posedge clk) begin
