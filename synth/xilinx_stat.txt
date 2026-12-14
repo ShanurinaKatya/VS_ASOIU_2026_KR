@@ -5600,6 +5600,6 @@ Found and reported 0 problems.
      RAM256X1S                      16
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: ce0e1c6574, CPU: user 12.45s system 0.19s, MEM: 139.68 MB peak
+End of script. Logfile hash: ce0e1c6574, CPU: user 15.20s system 0.33s, MEM: 139.73 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 27% 25x read_verilog (3 sec), 10% 19x opt_clean (1 sec), ...
+Time spent: 26% 25x read_verilog (4 sec), 12% 1x abc (2 sec), ...

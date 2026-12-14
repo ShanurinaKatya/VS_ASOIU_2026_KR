@@ -4485,6 +4485,6 @@ Found and reported 0 problems.
      $_XOR_                        184
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: df1515288f, CPU: user 8.07s system 0.11s, MEM: 47.90 MB peak
+End of script. Logfile hash: df1515288f, CPU: user 12.87s system 0.26s, MEM: 48.14 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 24% 37x opt_expr (2 sec), 17% 26x opt_clean (1 sec), ...
+Time spent: 23% 37x opt_expr (3 sec), 17% 26x opt_clean (2 sec), ...
