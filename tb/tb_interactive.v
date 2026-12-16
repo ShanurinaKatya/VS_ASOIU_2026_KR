@@ -3,23 +3,23 @@
 // расположен в Verilog, а не в Python. Это убирает два VPI-перехода
 // на каждый такт и ускоряет мост в десятки раз.
 module tb_interactive (
-    input  wire        rst,
-    input  wire        button,
-    output wire        halted,
-    output wire        led,
-    output wire [31:0] best,
-    output wire [55:0] segments
+    input  wire        rst,       // вход сброса от cocotb
+    input  wire        button,    // вход кнопки от cocotb
+    output wire        halted,    // выход halted от SoC
+    output wire        led,       // выход LED от SoC
+    output wire [31:0] best,      // выход лучшего результата
+    output wire [55:0] segments   // выход семисегментного индикатора
 );
-    reg clk = 1'b0;
-    always #500 clk = ~clk; // период 1 мкс -> 1 такт = 1 мкс
+    reg clk = 1'b0;               // начальное состояние тактового сигнала
+    always #500 clk = ~clk;       // период 1 мкс -> 1 такт = 1 мкс
 
-    soc_top u_soc (
-        .clk      (clk),
-        .rst      (rst),
-        .button   (button),
-        .halted   (halted),
-        .led      (led),
-        .best     (best),
-        .segments (segments)
+    soc_top u_soc (  // экземпляр тестируемой системы
+        .clk      (clk),       // тактовый сигнал 1 МГц
+        .rst      (rst),       // сброс
+        .button   (button),    // кнопка
+        .halted   (halted),    // индикатор остановки
+        .led      (led),       // LED
+        .best     (best),      // лучший результат
+        .segments (segments)   // семисегментный вывод
     );
 endmodule

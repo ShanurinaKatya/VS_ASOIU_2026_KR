@@ -678,7 +678,7 @@ round1 best=12346
 round2 best=12346
 round3 best=5001
 PASS best1=12346 best3=5001
-tb/tb_soc.v:138: $finish called at 1101887000000 (1ps)
+tb/tb_soc.v:203: $finish called at 1101887000000 (1ps)
 ```
 
 ```text

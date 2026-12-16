@@ -517,8 +517,6 @@ Used module:         \control_unit
 Used module:     \ram
 Used module:     \rom
 Removed 0 unused modules.
-Mapping positional arguments of cell soc_top.u_ram (ram).
-Mapping positional arguments of cell soc_top.u_rom (rom).
 
 8.4. Executing PROC pass (convert processes to netlists).
 
@@ -548,8 +546,8 @@ Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2465 in modu
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2454 in module soc_top.
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2443 in module soc_top.
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2432 in module soc_top.
-Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:29$2393 in module soc_top.
-Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:18$2387 in module soc_top.
+Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:130$2393 in module soc_top.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:105$2387 in module soc_top.
 Removed 1 dead cases from process $proc$rtl/regfile.v:0$812 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/regfile.v:0$812 in module regfile.
 Removed 1 dead cases from process $proc$rtl/regfile.v:0$809 in module regfile.
@@ -558,7 +556,7 @@ Removed 1 dead cases from process $proc$rtl/regfile.v:0$806 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/regfile.v:0$806 in module regfile.
 Marked 3 switch rules as full_case in process $proc$rtl/regfile.v:20$799 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/ram.v:24$303 in module ram.
-Marked 7 switch rules as full_case in process $proc$rtl/cpu_core.v:120$51 in module cpu_core.
+Marked 7 switch rules as full_case in process $proc$rtl/cpu_core.v:123$51 in module cpu_core.
 Marked 1 switch rules as full_case in process $proc$rtl/control_unit.v:43$11 in module control_unit.
 Marked 1 switch rules as full_case in process $proc$rtl/alu.v:21$1 in module alu.
 Removed a total of 3 dead cases.
@@ -624,10 +622,10 @@ Found async reset \PRE in `\FDPE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_si
 Found async reset \PRE in `\FDPE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:774$3122'.
 Found async reset \CLR in `\FDCE_1.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:736$3107'.
 Found async reset \CLR in `\FDCE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:695$3104'.
-Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:29$2393'.
-Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:130$2393'.
+Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:105$2387'.
 Found async reset \rst in `\regfile.$proc$rtl/regfile.v:20$799'.
-Found async reset \rst in `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Found async reset \rst in `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
 
 8.4.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 8 switches.
@@ -738,23 +736,23 @@ Creating decoders for process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_
 Creating decoders for process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$3063'.
      1/1: $0\Q[0:0]
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2373.$result[6:0]$2513
+     1/1: $1\digit$func$rtl/soc_top.v:175$2373.$result[6:0]$2513
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2372.$result[6:0]$2502
+     1/1: $1\digit$func$rtl/soc_top.v:175$2372.$result[6:0]$2502
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2371.$result[6:0]$2491
+     1/1: $1\digit$func$rtl/soc_top.v:175$2371.$result[6:0]$2491
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2370.$result[6:0]$2480
+     1/1: $1\digit$func$rtl/soc_top.v:175$2370.$result[6:0]$2480
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2369.$result[6:0]$2469
+     1/1: $1\digit$func$rtl/soc_top.v:175$2369.$result[6:0]$2469
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2368.$result[6:0]$2458
+     1/1: $1\digit$func$rtl/soc_top.v:175$2368.$result[6:0]$2458
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2367.$result[6:0]$2447
+     1/1: $1\digit$func$rtl/soc_top.v:175$2367.$result[6:0]$2447
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2366.$result[6:0]$2436
+     1/1: $1\digit$func$rtl/soc_top.v:175$2366.$result[6:0]$2436
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
      1/10: $0\best[31:0] [31:16]
      2/10: $0\best[31:0] [15:0]
      3/10: $0\prev[0:0]
@@ -765,7 +763,7 @@ Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
      8/10: $0\valid[0:0]
      9/10: $0\lfsr[15:0]
     10/10: $0\led[0:0]
-Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
      1/5: $0\conv_busy[0:0]
      2/5: $0\conv_cnt[5:0]
      3/5: $0\conv_shift[63:0]
@@ -797,7 +795,7 @@ Creating decoders for process `\ram.$proc$rtl/ram.v:24$303'.
      1/3: $1$memwr$\mem$rtl/ram.v:26$299_EN[15:0]$311
      2/3: $1$memwr$\mem$rtl/ram.v:26$299_DATA[15:0]$310
      3/3: $1$memwr$\mem$rtl/ram.v:26$299_ADDR[7:0]$309
-Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
      1/6: $0\lt_flag[0:0]
      2/6: $0\z_flag[0:0]
      3/6: $0\wait_cnt[17:0]
@@ -823,34 +821,34 @@ Creating decoders for process `\alu.$proc$rtl/alu.v:21$1'.
      1/1: $1\y[15:0]
 
 8.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2364.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2373.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2373.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2363.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2372.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2372.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2362.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2371.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2371.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2361.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2370.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2370.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2360.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2369.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2369.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2359.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2368.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2368.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2358.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2367.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2367.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2357.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2366.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2366.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2356.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.b' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.k' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2364.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2373.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2373.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2363.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2372.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2372.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2362.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2371.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2371.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2361.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2370.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2370.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2360.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2369.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2369.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2359.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2368.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2368.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2358.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2367.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2367.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2357.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2366.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2366.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2356.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.b' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.k' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
 No latch inferred for signal `\rom.\k' from process `\rom.$proc$rtl/rom.v:0$1842'.
 No latch inferred for signal `\rom.$memwr$\mem$rtl/rom.v:14$816_EN' from process `\rom.$proc$rtl/rom.v:0$1842'.
 No latch inferred for signal `\rom.$memwr$\mem$rtl/rom.v:14$817_EN' from process `\rom.$proc$rtl/rom.v:0$1842'.
@@ -1771,33 +1769,33 @@ Creating register for signal `\FDRE_1.\Q' using process `\FDRE_1.$proc$/usr/bin/
   created $dff cell `$procdff$4552' with negative edge clock.
 Creating register for signal `\FDRE.\Q' using process `\FDRE.$proc$/usr/bin/../share/yosys/xilinx/cells_sim.v:494$3063'.
   created $dff cell `$procdff$4553' with positive edge clock.
-Creating register for signal `\soc_top.\led' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\led' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4554' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\best' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\best' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4555' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\b1' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\b1' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4556' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\b2' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\b2' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4557' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\prev' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\prev' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4558' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\valid' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\valid' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4559' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\tick' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\tick' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4560' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\capture' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\capture' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4561' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\lfsr' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\lfsr' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$4562' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\bcd_digits' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\bcd_digits' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$4563' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\best_seen' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\best_seen' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$4564' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_shift' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_shift' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$4565' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_cnt' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_cnt' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$4566' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_busy' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_busy' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$4567' with positive edge clock and positive level reset.
 Creating register for signal `\regfile.\i' using process `\regfile.$proc$rtl/regfile.v:20$799'.
   created $adff cell `$procdff$4568' with positive edge clock and positive level reset.
@@ -1827,17 +1825,17 @@ Creating register for signal `\ram.$memwr$\mem$rtl/ram.v:26$299_DATA' using proc
   created $dff cell `$procdff$4580' with positive edge clock.
 Creating register for signal `\ram.$memwr$\mem$rtl/ram.v:26$299_EN' using process `\ram.$proc$rtl/ram.v:24$303'.
   created $dff cell `$procdff$4581' with positive edge clock.
-Creating register for signal `\cpu_core.\pc' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\pc' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4582' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\halted_r' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\halted_r' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4583' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\wait_busy' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\wait_busy' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4584' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\wait_cnt' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\wait_cnt' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4585' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\z_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\z_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4586' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\lt_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\lt_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$4587' with positive edge clock and positive level reset.
 
 8.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
@@ -1921,10 +1919,10 @@ Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2443'.
 Found and cleaned up 1 empty switch in `\soc_top.$proc$rtl/soc_top.v:0$2432'.
 Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2432'.
 Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2403'.
-Found and cleaned up 5 empty switches in `\soc_top.$proc$rtl/soc_top.v:29$2393'.
-Removing empty process `soc_top.$proc$rtl/soc_top.v:29$2393'.
-Found and cleaned up 3 empty switches in `\soc_top.$proc$rtl/soc_top.v:18$2387'.
-Removing empty process `soc_top.$proc$rtl/soc_top.v:18$2387'.
+Found and cleaned up 5 empty switches in `\soc_top.$proc$rtl/soc_top.v:130$2393'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:130$2393'.
+Found and cleaned up 3 empty switches in `\soc_top.$proc$rtl/soc_top.v:105$2387'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:105$2387'.
 Removing empty process `rom.$proc$rtl/rom.v:0$1842'.
 Found and cleaned up 1 empty switch in `\regfile.$proc$rtl/regfile.v:0$812'.
 Removing empty process `regfile.$proc$rtl/regfile.v:0$812'.
@@ -1937,8 +1935,8 @@ Removing empty process `regfile.$proc$rtl/regfile.v:20$799'.
 Removing empty process `ram.$proc$rtl/ram.v:0$553'.
 Found and cleaned up 1 empty switch in `\ram.$proc$rtl/ram.v:24$303'.
 Removing empty process `ram.$proc$rtl/ram.v:24$303'.
-Found and cleaned up 8 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
-Removing empty process `cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Found and cleaned up 8 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
+Removing empty process `cpu_core.$proc$rtl/cpu_core.v:123$51'.
 Found and cleaned up 1 empty switch in `\control_unit.$proc$rtl/control_unit.v:43$11'.
 Removing empty process `control_unit.$proc$rtl/control_unit.v:43$11'.
 Found and cleaned up 1 empty switch in `\alu.$proc$rtl/alu.v:21$1'.
@@ -2301,7 +2299,7 @@ Adding EN signal on $procdff$4569 ($adff) from module regfile (D = \wdata, Q = \
 Adding EN signal on $procdff$4566 ($adff) from module soc_top (D = $0\conv_cnt[5:0], Q = \conv_cnt).
 Adding EN signal on $procdff$4565 ($adff) from module soc_top (D = $0\conv_shift[63:0], Q = \conv_shift).
 Adding EN signal on $procdff$4564 ($adff) from module soc_top (D = \best, Q = \best_seen).
-Adding EN signal on $procdff$4563 ($adff) from module soc_top (D = { \add3$func$rtl/soc_top.v:9$2356.$result [30:0] \conv_shift [31] }, Q = \bcd_digits).
+Adding EN signal on $procdff$4563 ($adff) from module soc_top (D = { \add3$func$rtl/soc_top.v:43$2356.$result [30:0] \conv_shift [31] }, Q = \bcd_digits).
 Adding EN signal on $procdff$4561 ($adff) from module soc_top (D = \tick, Q = \capture).
 Adding EN signal on $procdff$4555 ($adff) from module soc_top (D = \mem_wdata, Q = \best [31:16]).
 Adding EN signal on $procdff$4555 ($adff) from module soc_top (D = \mem_wdata, Q = \best [15:0]).
@@ -2508,10 +2506,10 @@ Removed top 1 bits (of 5) from port B of cell control_unit.$procmux$4421_CMP0 ($
 Removed top 1 bits (of 5) from port B of cell control_unit.$procmux$4458_CMP0 ($eq).
 Removed top 1 bits (of 2) from port B of cell cpu_core.$auto$opt_dff.cc:195:make_patterns_logic$4617 ($ne).
 Removed top 3 bits (of 4) from port B of cell cpu_core.$auto$opt_dff.cc:195:make_patterns_logic$4615 ($ne).
-Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:108$35 ($eq).
-Removed top 17 bits (of 18) from port B of cell cpu_core.$eq$rtl/cpu_core.v:131$52 ($eq).
-Removed top 17 bits (of 18) from port B of cell cpu_core.$sub$rtl/cpu_core.v:134$53 ($sub).
-Removed top 8 bits (of 9) from port B of cell cpu_core.$add$rtl/cpu_core.v:144$54 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:111$35 ($eq).
+Removed top 17 bits (of 18) from port B of cell cpu_core.$eq$rtl/cpu_core.v:134$52 ($eq).
+Removed top 17 bits (of 18) from port B of cell cpu_core.$sub$rtl/cpu_core.v:137$53 ($sub).
+Removed top 8 bits (of 9) from port B of cell cpu_core.$add$rtl/cpu_core.v:147$54 ($add).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:0$312 (mem).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:18$313 (mem).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:18$314 (mem).
@@ -3286,32 +3284,31 @@ Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:3
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$3899 ($auto$proc_rom.cc:150:do_switch$3897).
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$3903 ($auto$proc_rom.cc:150:do_switch$3901).
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$3907 ($auto$proc_rom.cc:150:do_switch$3905).
-Removed top 1 bits (of 6) from port B of cell soc_top.$eq$rtl/soc_top.v:24$2391 ($eq).
-Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:25$2392 ($add).
-Removed top 26 bits (of 32) from port Y of cell soc_top.$add$rtl/soc_top.v:25$2392 ($add).
-Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:34$2399 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2408 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2409 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2411 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2412 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2414 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2415 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2417 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2418 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2420 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2421 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2423 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2424 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2426 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2427 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2429 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from mux cell soc_top.$ternary$rtl/soc_top.v:14$2431 ($mux).
-Removed top 1 bits (of 4) from port Y of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from port A of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from wire soc_top.$add$rtl/soc_top.v:14$2430_Y.
-Removed top 26 bits (of 32) from wire soc_top.$add$rtl/soc_top.v:25$2392_Y.
-Removed top 1 bits (of 32) from wire soc_top.add3$func$rtl/soc_top.v:9$2356.$result.
+Removed top 1 bits (of 6) from port B of cell soc_top.$eq$rtl/soc_top.v:120$2391 ($eq).
+Removed top 5 bits (of 6) from port B of cell soc_top.$add$rtl/soc_top.v:124$2392 ($add).
+Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:146$2399 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2408 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2409 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2411 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2412 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2414 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2415 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2417 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2418 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2420 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2421 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2423 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2424 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2426 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2427 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2429 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from mux cell soc_top.$ternary$rtl/soc_top.v:78$2431 ($mux).
+Removed top 1 bits (of 4) from port Y of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from port A of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from wire soc_top.$add$rtl/soc_top.v:79$2430_Y.
+Removed top 1 bits (of 32) from wire soc_top.add3$func$rtl/soc_top.v:43$2356.$result.
+Removed top 2 bits (of 6) from wire soc_top.conv_cnt.
 Removed top 31 bits (of 64) from wire soc_top.conv_next.
 
 8.14. Executing PEEPOPT pass (run peephole optimizers).
@@ -3324,7 +3321,7 @@ Finding unused cells or wires in module \ram..
 Finding unused cells or wires in module \regfile..
 Finding unused cells or wires in module \rom..
 Finding unused cells or wires in module \soc_top..
-Removed 0 unused cells and 4 unused wires.
+Removed 0 unused cells and 3 unused wires.
 <suppressed ~1 debug messages>
 
 8.16. Executing PMUX2SHIFTX pass.
@@ -3537,12 +3534,12 @@ Extracting $alu and $macc cells in module alu:
 Extracting $alu and $macc cells in module control_unit:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module cpu_core:
-  creating $macc model for $add$rtl/cpu_core.v:144$54 ($add).
-  creating $macc model for $sub$rtl/cpu_core.v:134$53 ($sub).
-  creating $alu model for $macc $sub$rtl/cpu_core.v:134$53.
-  creating $alu model for $macc $add$rtl/cpu_core.v:144$54.
-  creating $alu cell for $add$rtl/cpu_core.v:144$54: $auto$alumacc.cc:485:replace_alu$4983
-  creating $alu cell for $sub$rtl/cpu_core.v:134$53: $auto$alumacc.cc:485:replace_alu$4986
+  creating $macc model for $add$rtl/cpu_core.v:147$54 ($add).
+  creating $macc model for $sub$rtl/cpu_core.v:137$53 ($sub).
+  creating $alu model for $macc $sub$rtl/cpu_core.v:137$53.
+  creating $alu model for $macc $add$rtl/cpu_core.v:147$54.
+  creating $alu cell for $add$rtl/cpu_core.v:147$54: $auto$alumacc.cc:485:replace_alu$4983
+  creating $alu cell for $sub$rtl/cpu_core.v:137$53: $auto$alumacc.cc:485:replace_alu$4986
   created 2 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module ram:
   created 0 $alu and 0 $macc cells.
@@ -3551,36 +3548,36 @@ Extracting $alu and $macc cells in module regfile:
 Extracting $alu and $macc cells in module rom:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module soc_top:
-  creating $macc model for $add$rtl/soc_top.v:14$2412 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2415 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2418 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2421 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2424 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2427 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2430 ($add).
-  creating $macc model for $add$rtl/soc_top.v:25$2392 ($add).
-  creating $macc model for $add$rtl/soc_top.v:34$2399 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2409 ($add).
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2409.
-  creating $alu model for $macc $add$rtl/soc_top.v:34$2399.
-  creating $alu model for $macc $add$rtl/soc_top.v:25$2392.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2430.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2427.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2424.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2421.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2418.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2415.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2412.
-  creating $alu cell for $add$rtl/soc_top.v:14$2412: $auto$alumacc.cc:485:replace_alu$4989
-  creating $alu cell for $add$rtl/soc_top.v:14$2415: $auto$alumacc.cc:485:replace_alu$4992
-  creating $alu cell for $add$rtl/soc_top.v:14$2418: $auto$alumacc.cc:485:replace_alu$4995
-  creating $alu cell for $add$rtl/soc_top.v:14$2421: $auto$alumacc.cc:485:replace_alu$4998
-  creating $alu cell for $add$rtl/soc_top.v:14$2424: $auto$alumacc.cc:485:replace_alu$5001
-  creating $alu cell for $add$rtl/soc_top.v:14$2427: $auto$alumacc.cc:485:replace_alu$5004
-  creating $alu cell for $add$rtl/soc_top.v:14$2430: $auto$alumacc.cc:485:replace_alu$5007
-  creating $alu cell for $add$rtl/soc_top.v:25$2392: $auto$alumacc.cc:485:replace_alu$5010
-  creating $alu cell for $add$rtl/soc_top.v:34$2399: $auto$alumacc.cc:485:replace_alu$5013
-  creating $alu cell for $add$rtl/soc_top.v:14$2409: $auto$alumacc.cc:485:replace_alu$5016
+  creating $macc model for $add$rtl/soc_top.v:146$2399 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2409 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2412 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2415 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2418 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2421 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2424 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2427 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2430 ($add).
+  creating $macc model for $add$rtl/soc_top.v:124$2392 ($add).
+  creating $alu model for $macc $add$rtl/soc_top.v:124$2392.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2430.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2427.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2424.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2421.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2418.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2415.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2412.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2409.
+  creating $alu model for $macc $add$rtl/soc_top.v:146$2399.
+  creating $alu cell for $add$rtl/soc_top.v:146$2399: $auto$alumacc.cc:485:replace_alu$4989
+  creating $alu cell for $add$rtl/soc_top.v:79$2409: $auto$alumacc.cc:485:replace_alu$4992
+  creating $alu cell for $add$rtl/soc_top.v:79$2412: $auto$alumacc.cc:485:replace_alu$4995
+  creating $alu cell for $add$rtl/soc_top.v:79$2415: $auto$alumacc.cc:485:replace_alu$4998
+  creating $alu cell for $add$rtl/soc_top.v:79$2418: $auto$alumacc.cc:485:replace_alu$5001
+  creating $alu cell for $add$rtl/soc_top.v:79$2421: $auto$alumacc.cc:485:replace_alu$5004
+  creating $alu cell for $add$rtl/soc_top.v:79$2424: $auto$alumacc.cc:485:replace_alu$5007
+  creating $alu cell for $add$rtl/soc_top.v:79$2427: $auto$alumacc.cc:485:replace_alu$5010
+  creating $alu cell for $add$rtl/soc_top.v:79$2430: $auto$alumacc.cc:485:replace_alu$5013
+  creating $alu cell for $add$rtl/soc_top.v:124$2392: $auto$alumacc.cc:485:replace_alu$5016
   created 10 $alu and 0 $macc cells.
 
 8.24. Executing SHARE pass (SAT-based resource sharing).
@@ -3593,28 +3590,28 @@ Found 2 cells in module alu that may be considered for resource sharing.
     No candidates found.
 Found 8 cells in module soc_top that may be considered for resource sharing.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3906 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal $eq$rtl/soc_top.v:44$2437_Y.
+    Found 1 activation_patterns using ctrl signal $eq$rtl/soc_top.v:173$2437_Y.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3902 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2451_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2451_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3898 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2462_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2462_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3894 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2473_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2473_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3890 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2484_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2484_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3886 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2495_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2495_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3882 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2506_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2506_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$3878 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2517_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2517_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
 
 8.25. Executing OPT pass (performing simple optimizations).
@@ -4089,10 +4086,6 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][0]$a$7207 [0] 2'11 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][3][3]$7227:
-      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [1] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [2] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] 2'11 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][3][4]$7185:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][2]$a$7168
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][2]$a$7168 [4]
@@ -4113,10 +4106,18 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] 2'11 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][3][4]$7230:
-      Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213
-      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [4]
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [3:0] } = 6'111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][4]$7320:
+      Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [4]
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [3:0] } = 6'111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][1]$7311:
+      Old ports: A=7'1011011, B=7'1001111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [2] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [1:0] } = 5'10111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][3][3]$7227:
+      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [1] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [2] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][1]$b$7211 [3] 2'11 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][3][4]$7140:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][2]$a$7123
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][2]$a$7123 [4]
@@ -4137,6 +4138,10 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][0]$a$7117 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][3][4]$7230:
+      Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [4]
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [3:0] } = 6'111111
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][3][4]$7095:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][2]$a$7078
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][2]$a$7078 [4]
@@ -4157,14 +4162,14 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][3]$7317:
+      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [1] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [2] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] 2'11 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][0]$7263:
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] 2'11 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][1]$7266:
-      Old ports: A=7'1011011, B=7'1001111, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [2] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [1:0] } = 5'10111
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][3][4]$7050:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][2]$a$7033
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][2]$a$7033 [4]
@@ -4185,14 +4190,14 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027 [0] $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027 [0] $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][0]$a$7027 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][3]$7272:
+      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [1] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [2] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] 2'11 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][4]$7275:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258 [4]
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258 [3:0] } = 6'111111
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][3]$7317:
-      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [1] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [2] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] 2'11 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][3][4]$7005:
       Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][2]$a$6988
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][2]$a$6988 [4]
@@ -4213,35 +4218,27 @@ Removed 0 multiplexer ports.
       Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982
       New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][1]$7266:
+      Old ports: A=7'1011011, B=7'1001111, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [2] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [1:0] } = 5'10111
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][2]$7269:
       Old ports: A=7'1100110, B=7'1101101, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255
       New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [1:0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [6:2] = { 3'110 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [0] 1'1 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][3][3]$7272:
-      Old ports: A=7'1111101, B=7'0000111, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [1] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [2] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] 2'11 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][4]$7320:
-      Old ports: A=7'1111111, B=7'1101111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303
-      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [4]
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [3:0] } = 6'111111
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][0]$7308:
-      Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297
-      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0]
-      New connections: $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] 2'11 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][1]$7311:
-      Old ports: A=7'1011011, B=7'1001111, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [2] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [1:0] } = 5'10111
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][2]$7314:
       Old ports: A=7'1100110, B=7'1101101, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300
       New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [1:0]
       New connections: $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [6:2] = { 3'110 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][3][0]$7308:
+      Old ports: A=7'0111111, B=7'0000110, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [6:1] = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] 2'11 }
   Optimizing cells in module \soc_top.
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$7296:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297, B=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291
-      New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [2] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$7299:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300, B=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292
+      New ports: A={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [5:3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [6] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [2] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [5] 1'1 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$7212:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][2][2]$a$7213 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204 [4] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204 [0] }
@@ -4266,10 +4263,6 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162, B=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$b$7163, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156
       New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$a$7162 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$b$7163 [4] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][2][0]$b$7163 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [2] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [3] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][0]$a$7156 [0] 1'1 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$7302:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294
-      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][2]$7122:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][2]$a$7123, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][2][2]$a$7123 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114 [4] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114 [0] }
@@ -4286,10 +4279,6 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252, B=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246
       New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$a$7252 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][0]$b$7253 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [2] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$a$7246 [0] 1'1 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$7254:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255, B=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247
-      New ports: A={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [5:3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [1:0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [6] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [2] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [5] 1'1 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][2]$7077:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][2]$a$7078, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][2]$a$7078 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069 [4] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069 [0] }
@@ -4302,10 +4291,10 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072, B=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$b$7073, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066
       New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$a$7072 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$b$7073 [4] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][2][0]$b$7073 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [2] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [3] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][0]$a$7066 [0] 1'1 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$7257:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249
-      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$7254:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255, B=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247
+      New ports: A={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$a$7255 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][1]$b$7256 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [5:3] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [6] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [2] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][0]$b$7247 [5] 1'1 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][2]$7032:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][2]$a$7033, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][1][1]$a$7024
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][2][2]$a$7033 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][1][1]$a$7024 [4] $memory$auto$proc_rom.cc:150:do_switch$3881$rdmux[0][1][1]$a$7024 [0] }
@@ -4330,15 +4319,27 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982, B=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$b$6983, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976
       New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$a$6982 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$b$6983 [4] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][2][0]$b$6983 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [2] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [3] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][0]$a$6976 [0] 1'1 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$7299:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300, B=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292
-      New ports: A={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$a$7300 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][1]$b$7301 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [5:3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [1:0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [6] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [2] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$b$7292 [5] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$7257:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][2][2]$a$7258 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$7296:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297, B=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$a$7297 [0] }, B={ 2'10 $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][0]$b$7298 [2] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [6:4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [2] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [3] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][0]$a$7291 [0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$7302:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][2][2]$a$7303 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }
   Optimizing cells in module \soc_top.
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$7203:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204 [4] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][1][1]$a$7204 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [4] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] $memory$auto$proc_rom.cc:150:do_switch$3897$rdmux[0][0][0]$b$7199 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$7293:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][1]$7158:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][1]$a$7159, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][0][0]$b$7154
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][1]$a$7159 [4] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][1][1]$a$7159 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][0][0]$b$7154 [4] $memory$auto$proc_rom.cc:150:do_switch$3893$rdmux[0][0][0]$b$7154 [0] }
@@ -4347,6 +4348,10 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114 [4] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][1][1]$a$7114 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [4] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] $memory$auto$proc_rom.cc:150:do_switch$3889$rdmux[0][0][0]$b$7109 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$7248:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$7068:
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][0][0]$b$7064
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069 [4] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][1][1]$a$7069 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][0][0]$b$7064 [4] $memory$auto$proc_rom.cc:150:do_switch$3885$rdmux[0][0][0]$b$7064 [0] }
@@ -4359,14 +4364,6 @@ Removed 0 multiplexer ports.
       Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][1]$a$6979, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974
       New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][1]$a$6979 [4] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][1][1]$a$6979 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [4] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] }
       New connections: { $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] $memory$auto$proc_rom.cc:150:do_switch$3877$rdmux[0][0][0]$b$6974 [0] }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$7248:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244
-      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][1][1]$a$7249 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [4] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] $memory$auto$proc_rom.cc:150:do_switch$3901$rdmux[0][0][0]$b$7244 [0] }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$7293:
-      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294, B=7'0000000, Y=$memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289
-      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][1][1]$a$7294 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [4] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] }
-      New connections: { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [6:5] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [3:1] } = { $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] $memory$auto$proc_rom.cc:150:do_switch$3905$rdmux[0][0][0]$b$7289 [0] }
   Optimizing cells in module \soc_top.
 Performed a total of 72 changes.
 
@@ -4523,7 +4520,7 @@ Successfully finished Verilog frontend.
 8.35.3. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $mux.
 Using extmapper simplemap for cells of type $not.
-Using template $paramod$3fdddd4e05093070a7bb0927352a42d480ba78cb\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$d735c1bd8e4aaeb55e846141d44dc1e2c1104582\_80_xilinx_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $and.
 Using extmapper simplemap for cells of type $or.
 Using template $paramod\_90_lcu\WIDTH=s32'00000000000000000000000000000010 for cells of type $lcu.
@@ -4531,9 +4528,9 @@ Using template $paramod\_90_lcu\WIDTH=s32'00000000000000000000000000000001 for c
 Using extmapper simplemap for cells of type $eq.
 Using extmapper simplemap for cells of type $logic_and.
 Using extmapper simplemap for cells of type $ne.
-Using template $paramod$d735c1bd8e4aaeb55e846141d44dc1e2c1104582\_80_xilinx_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$3fdddd4e05093070a7bb0927352a42d480ba78cb\_80_xilinx_alu for cells of type $alu.
 Using template $paramod$d48baf1c82df50a168db24798eccfb9514607ed8\_80_xilinx_alu for cells of type $alu.
 Using template $paramod$ae13820812ed2d6e563f4300a97bbe8fd093d401\_80_xilinx_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $reduce_bool.
@@ -4549,12 +4546,12 @@ Using extmapper simplemap for cells of type $xnor.
 Using template $paramod\_80_xilinx_lcu\WIDTH=s32'00000000000000000000000000000110 for cells of type $lcu.
 Using extmapper simplemap for cells of type $reduce_or.
 Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using template $paramod$0a47ca9f443094823e897e0117ad59f83ab31a3a\_80_xilinx_alu for cells of type $alu.
 Using template $paramod$constmap:00a5b8c078faac2d9dcf7d1311e85cfd31359fcf$paramod$b1f8e9a58fee383a65180922397f7058048191fe\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
 Using template $paramod$constmap:00a5b8c078faac2d9dcf7d1311e85cfd31359fcf$paramod$e31da3c1e7d1078ed1477dabeabe646dcd7d3c9b\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:c94b14dcc0edd7e13175c6d2e03dcb1acb23b6a2$paramod$7edae79d551b50d782b05fed4a0f097975220259\_90_shift_shiftx for cells of type $shift.
 Using template $paramod$e3228105910a019115d4e46c5cca9ba4915f2d18\_80_xilinx_alu for cells of type $alu.
 Using template $paramod$constmap:ab2ddb0532e3af367f83b47e26077415e7f2ffa1$paramod$edd6ed5948050be9224db46cada6f2cacbcda8bd\_90_shift_shiftx for cells of type $shiftx.
-Using template $paramod$0a47ca9f443094823e897e0117ad59f83ab31a3a\_80_xilinx_alu for cells of type $alu.
-Using template $paramod$constmap:c94b14dcc0edd7e13175c6d2e03dcb1acb23b6a2$paramod$7edae79d551b50d782b05fed4a0f097975220259\_90_shift_shiftx for cells of type $shift.
 Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
 No more expansions possible.
 <suppressed ~2174 debug messages>
@@ -4971,11 +4968,11 @@ Using template $paramod$7690d29a43b3ff40d17e028e4aaa6d640f71b929\$lut for cells 
 Using template $paramod$1a0e2b41b703e4f9a4473c978be3fcac3e4019a9\$lut for cells of type $lut.
 Using template $paramod$f9d5cb7f3a24a3978811c5219d2f4f07ec60cef0\$lut for cells of type $lut.
 Using template $paramod$bdbca9bb9941853cce5c2e083ac22384fcafb5f8\$lut for cells of type $lut.
-Using template $paramod$d2ef43814113ff73f9ebc73be6b7b228fcced45d\$lut for cells of type $lut.
+Using template $paramod$ec8f389d3b0c4ac15bc66a5f07b2ffe4e8f89d74\$lut for cells of type $lut.
 Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
 Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
-Using template $paramod$ec8f389d3b0c4ac15bc66a5f07b2ffe4e8f89d74\$lut for cells of type $lut.
-Using template $paramod$e9da3de86f237bcb085ba1689fb89690cf1237d9\$lut for cells of type $lut.
+Using template $paramod$f5c5f595015aee4de78d8a59fd7b7003b8956fde\$lut for cells of type $lut.
+Using template $paramod$1f8dd3815e30dfa1d340c86d19e460ecbfad641b\$lut for cells of type $lut.
 Using template $paramod$8e224a63a74b6daf8fc2e441cb0688a65e7a4073\$lut for cells of type $lut.
 Using template $paramod$309fb8667b9d2278a5f6797ff5b91dfb941ed9f8\$lut for cells of type $lut.
 Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000101 for cells of type $lut.
@@ -4991,111 +4988,104 @@ Using template $paramod$782abcf3f5943bc4a2d68d7d14024ac360b5181c\$lut for cells 
 Using template $paramod$2382b0dd4cb27fd4312681c40a6dd179c2a7a26a\$lut for cells of type $lut.
 Using template $paramod$192371c1b478689ab42d1569f54df955b355aab0\$lut for cells of type $lut.
 Using template $paramod$e015b11c1a7c2004b98ba3bccb8ea9a14024010a\$lut for cells of type $lut.
-Using template $paramod$efe0f92f4a74f9f3c94f6bbff36bbcbe536b1a58\$lut for cells of type $lut.
 Using template $paramod$f9a3d1705ad29d6ecfddd4e09a938b2e7f5245c1\$lut for cells of type $lut.
+Using template $paramod$efe0f92f4a74f9f3c94f6bbff36bbcbe536b1a58\$lut for cells of type $lut.
 Using template $paramod$9459350f232be3c698732fea22caef95cb177b7e\$lut for cells of type $lut.
 Using template $paramod$eba7de026ff587370e320127e266317dae097a89\$lut for cells of type $lut.
 Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
 Using template $paramod$cf652acbfbf67d2248e3045cd0f09c58ca55886c\$lut for cells of type $lut.
 Using template $paramod$8adf7fbd410d2cc654c288d5be5f7508ee8809b0\$lut for cells of type $lut.
 Using template $paramod$f1fa79be6816572361f5c70f0ef5162beaa2b748\$lut for cells of type $lut.
-Using template $paramod$4e1b92d2f5e1672ae3c828c3f63e2352bc55a1ca\$lut for cells of type $lut.
+Using template $paramod$be5f9a71913403bc59aad4327c7f66e282ac35fc\$lut for cells of type $lut.
+Using template $paramod$d2ef43814113ff73f9ebc73be6b7b228fcced45d\$lut for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5\$lut for cells of type $lut.
+Using template $paramod$02e55836878a22873310c70e8a2ed14028fabfa5\$lut for cells of type $lut.
+Using template $paramod$bf1b9f23536a866c09f7466c668ff6b3d96fb52a\$lut for cells of type $lut.
 Using template $paramod$f06966c465fba0e83e7304e2591140d5b1b46ff8\$lut for cells of type $lut.
-Using template $paramod$bcacd33acf059471fcd986b51b6035f9c0cd5656\$lut for cells of type $lut.
-Using template $paramod$0f3edd20afc2f657425fb3779201f5be4128c825\$lut for cells of type $lut.
-Using template $paramod$2ea69c779d6c1b79ac5a87b0d1523c67d5628dba\$lut for cells of type $lut.
 Using template $paramod$044e8b1893c94f717651c5cd428e71c892566f52\$lut for cells of type $lut.
-Using template $paramod$aae5c9ed0f8b64a8c10879b436a20d8a2b9a850a\$lut for cells of type $lut.
 Using template $paramod$48da96ef9b3f20650562825ef9132cc6a5614d41\$lut for cells of type $lut.
 Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$bcacd33acf059471fcd986b51b6035f9c0cd5656\$lut for cells of type $lut.
 Using template $paramod$608ed81af66e76a43f52cc52ad20928c05117ad5\$lut for cells of type $lut.
-Using template $paramod$02e55836878a22873310c70e8a2ed14028fabfa5\$lut for cells of type $lut.
 Using template $paramod$138ab44c0263a413fddbb3c258cbffbe8f1a5de3\$lut for cells of type $lut.
-Using template $paramod$ea36bd5fe47297df065c2abf5033329f95c6a5a8\$lut for cells of type $lut.
-Using template $paramod$c8b1bd77e845501bf5072986904c6f05a0c6e551\$lut for cells of type $lut.
-Using template $paramod$3c112951430b895d1cd4f9b2d3bc8eafec4b6a3f\$lut for cells of type $lut.
-Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5\$lut for cells of type $lut.
-Using template $paramod$048d4aa2263b685fba6c6b0d38f6224df0dc3042\$lut for cells of type $lut.
 Using template $paramod$0c7c68292c7a5fb882b513975bf394709bfa7443\$lut for cells of type $lut.
+Using template $paramod$048d4aa2263b685fba6c6b0d38f6224df0dc3042\$lut for cells of type $lut.
+Using template $paramod$3c112951430b895d1cd4f9b2d3bc8eafec4b6a3f\$lut for cells of type $lut.
+Using template $paramod$c8b1bd77e845501bf5072986904c6f05a0c6e551\$lut for cells of type $lut.
+Using template $paramod$02eefd9b74acf66558bff242fcbe62a514559f6a\$lut for cells of type $lut.
+Using template $paramod$94ac66a11090dca84889e55fcf03297912a5b7ec\$lut for cells of type $lut.
+Using template $paramod$eeed37ce45abdda29d3e180f2d1dfc0c4c376530\$lut for cells of type $lut.
+Using template $paramod$a2d691ba21e093558f2a36669ee489fbccffbcd3\$lut for cells of type $lut.
+Using template $paramod$d6ae1de4bd2e0834eb81c7709f49f3a0c8ec8a0d\$lut for cells of type $lut.
 Using template $paramod$345e594e3e86fb5714f53304e99d8ef40a9499ad\$lut for cells of type $lut.
 Using template $paramod$1764e73cc7fd81eaca91d7e9b5f99c8f049621ff\$lut for cells of type $lut.
 Using template $paramod$a95c5bfeb802a882c383aacfd9c4b71341173bdf\$lut for cells of type $lut.
 Using template $paramod$0e59f6566e112ba8d72e2c374b75fbd1c273aa41\$lut for cells of type $lut.
 Using template $paramod$61b5f0582fab35e4da61d21872c8b758122c322b\$lut for cells of type $lut.
-Using template $paramod$eeed37ce45abdda29d3e180f2d1dfc0c4c376530\$lut for cells of type $lut.
 Using template $paramod$ab8bb87959c5d7cfa27886cee1355b38e054a61a\$lut for cells of type $lut.
-Using template $paramod$f5c5f595015aee4de78d8a59fd7b7003b8956fde\$lut for cells of type $lut.
 Using template $paramod$08d88b80cce7489540123c6fbb1168fbad074ddb\$lut for cells of type $lut.
 Using template $paramod$4da6fe9957da309dc16b8f31a6b80b19c05c808d\$lut for cells of type $lut.
-Using template $paramod$d6ae1de4bd2e0834eb81c7709f49f3a0c8ec8a0d\$lut for cells of type $lut.
-Using template $paramod$94ac66a11090dca84889e55fcf03297912a5b7ec\$lut for cells of type $lut.
-Using template $paramod$3ef319efded008eed5f930491a82ee1762b3c0df\$lut for cells of type $lut.
-Using template $paramod$a2d691ba21e093558f2a36669ee489fbccffbcd3\$lut for cells of type $lut.
 Using template $paramod$29d17de36b3c0d3449e61449b3d1dc12245423fc\$lut for cells of type $lut.
-Using template $paramod$07652c468021005a63d2e4039c20812a5c0ccb55\$lut for cells of type $lut.
-Using template $paramod$d4c607c4e07175f34fbe2787d3a5eee9318eb084\$lut for cells of type $lut.
+Using template $paramod$56310ff701860d13f2863d5da88c08ae3780813d\$lut for cells of type $lut.
+Using template $paramod$bad03b8f1b21df14a1b32d9529675cccfdce9da8\$lut for cells of type $lut.
 Using template $paramod$9700dbd0e26fe877893f199edbf0b6f75b44680d\$lut for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
 Using template $paramod$695d823b4d0584f3e57695013ada1ef34e2c0eef\$lut for cells of type $lut.
-Using template $paramod$bf1b9f23536a866c09f7466c668ff6b3d96fb52a\$lut for cells of type $lut.
 Using template $paramod$6ec6b2eff29bb7199d75738cc26496b11763cfd9\$lut for cells of type $lut.
-Using template $paramod$2431b92341e470ede71dba2a0b5bff29767c60e6\$lut for cells of type $lut.
-Using template $paramod$579ad776026ea213606e3fcc6dcc0bef1ae25db9\$lut for cells of type $lut.
+Using template $paramod$52ddca3366749ff5bad8908467d5f00f7e1a51ee\$lut for cells of type $lut.
+Using template $paramod$59e75a61b2e4a983c96d8aa2f40028bf6469834d\$lut for cells of type $lut.
 Using template $paramod$4f94ecaee9c108e336629f22d4a1f72a3be6dd44\$lut for cells of type $lut.
-Using template $paramod$6a9e6a7be18da3b2738a3c440c25aefc246735de\$lut for cells of type $lut.
-Using template $paramod$b704b7ddef41d2ca49d64b9c0aa4dea4d7c2e48a\$lut for cells of type $lut.
-Using template $paramod$6cc9e7ac773d6b82e23f3a717192fad10d9ceac0\$lut for cells of type $lut.
-Using template $paramod$3aa84c32321d1c553a504165efc4ea0d3f617f96\$lut for cells of type $lut.
-Using template $paramod$4bb8a8013afcd7ce9b560184c54789d30d5d5c9a\$lut for cells of type $lut.
-Using template $paramod$6ac3ce9a38b7927f0e5407cb84fb3f470d5bbe1b\$lut for cells of type $lut.
-Using template $paramod$afa5cc7ea02a0d78eb9b9c5845e7d58bfc9b0205\$lut for cells of type $lut.
-Using template $paramod$e4b23e83b2030273d4586c69e6cbb5c26c985f73\$lut for cells of type $lut.
-Using template $paramod$502e2eab4bf7f0acc1618a99fe01fd9dd95c2604\$lut for cells of type $lut.
-Using template $paramod$55a1040232c89bed0c81b752f04ef056f14f1836\$lut for cells of type $lut.
-Using template $paramod$e413333e42de1cd8ae7c5d3f7884f50108917e45\$lut for cells of type $lut.
-Using template $paramod$f361a25c916446d68158a639bcf94f1517d9d58d\$lut for cells of type $lut.
 Using template $paramod$3c2c41a3dfa511b9d0c6ddbf4ddb8fe22bb4f3cf\$lut for cells of type $lut.
-Using template $paramod$2736e7b9e79de1fae99f8aa2d22caa06a24f079b\$lut for cells of type $lut.
-Using template $paramod$2cc799b14233571ed21cdd72136a5d5d88207dee\$lut for cells of type $lut.
-Using template $paramod$3bd7c3295bd9b5e47e54b0dca3b51ae65595153d\$lut for cells of type $lut.
-Using template $paramod$852262dad3090450411962cb3eced987b28e87cd\$lut for cells of type $lut.
+Using template $paramod$6cc9e7ac773d6b82e23f3a717192fad10d9ceac0\$lut for cells of type $lut.
+Using template $paramod$6a9e6a7be18da3b2738a3c440c25aefc246735de\$lut for cells of type $lut.
+Using template $paramod$502e2eab4bf7f0acc1618a99fe01fd9dd95c2604\$lut for cells of type $lut.
+Using template $paramod$e413333e42de1cd8ae7c5d3f7884f50108917e45\$lut for cells of type $lut.
+Using template $paramod$2431b92341e470ede71dba2a0b5bff29767c60e6\$lut for cells of type $lut.
+Using template $paramod$afa5cc7ea02a0d78eb9b9c5845e7d58bfc9b0205\$lut for cells of type $lut.
 Using template $paramod$dd2d1ed75b0e355141d976e32de9ab5d6d03c077\$lut for cells of type $lut.
-Using template $paramod$a15d8676ea329a97e9b7f19ecda7179649a41271\$lut for cells of type $lut.
-Using template $paramod$7a3f74671fc44db21379caf2883711966c8c710b\$lut for cells of type $lut.
-Using template $paramod$5f7ffcf185ed761ba0cfe54455dacda8504cf03f\$lut for cells of type $lut.
+Using template $paramod$d6a85077bd55754c30d7cb03fe6be0dbfd6458b6\$lut for cells of type $lut.
+Using template $paramod$f361a25c916446d68158a639bcf94f1517d9d58d\$lut for cells of type $lut.
+Using template $paramod$e4b23e83b2030273d4586c69e6cbb5c26c985f73\$lut for cells of type $lut.
+Using template $paramod$6ac3ce9a38b7927f0e5407cb84fb3f470d5bbe1b\$lut for cells of type $lut.
+Using template $paramod$ede3ec7ca66f4b0d81af050565e7400b28750263\$lut for cells of type $lut.
+Using template $paramod$c4bc5f8d7733682c271415cf4110fc17e19ae731\$lut for cells of type $lut.
+Using template $paramod$4bb8a8013afcd7ce9b560184c54789d30d5d5c9a\$lut for cells of type $lut.
 Using template $paramod$5527b0b6790fa2006ad7293136828428f453099e\$lut for cells of type $lut.
-Using template $paramod$83edb7fcd9f59950ab9b8539658016bf55daa9aa\$lut for cells of type $lut.
 Using template $paramod$cb349135bd30ee4796e06d87ab10834b5c7e8cae\$lut for cells of type $lut.
+Using template $paramod$2cc799b14233571ed21cdd72136a5d5d88207dee\$lut for cells of type $lut.
+Using template $paramod$5f7ffcf185ed761ba0cfe54455dacda8504cf03f\$lut for cells of type $lut.
+Using template $paramod$7a3f74671fc44db21379caf2883711966c8c710b\$lut for cells of type $lut.
+Using template $paramod$852262dad3090450411962cb3eced987b28e87cd\$lut for cells of type $lut.
+Using template $paramod$b704b7ddef41d2ca49d64b9c0aa4dea4d7c2e48a\$lut for cells of type $lut.
 Using template $paramod$9afa325436737f06fe27759d347b9313c983a988\$lut for cells of type $lut.
 Using template $paramod$4721621eaac3d18f56f96b29c234cc68ba08aa5c\$lut for cells of type $lut.
-Using template $paramod$430e30b3eefc519e47ddc3e32ff6951d616126a6\$lut for cells of type $lut.
-Using template $paramod$26f7508040f3e8b3feeac39d21d1f8c33255bccf\$lut for cells of type $lut.
-Using template $paramod$a964f8ed466638f11766930007624f9261481a37\$lut for cells of type $lut.
-Using template $paramod$a143d71bbb10b585f504a79289ce052bb5edb8bc\$lut for cells of type $lut.
-Using template $paramod$269a600b91f9f9c102e25133b9d5c7461d78a012\$lut for cells of type $lut.
 Using template $paramod$c315fd171a22ad0b563d890e3adda172ea240769\$lut for cells of type $lut.
-Using template $paramod$83b5222b11fbc9109f27290a1f3c977cf857b7e8\$lut for cells of type $lut.
 Using template $paramod$dccfcba215597ecaefbb37b078684245b59a18b3\$lut for cells of type $lut.
-Using template $paramod$9c14fa336ac296e635ba40b821918e34b418785f\$lut for cells of type $lut.
+Using template $paramod$642083ecd6f3102fba4a10e2e108e56b49f9aa23\$lut for cells of type $lut.
 Using template $paramod$f72b18c66b3b52811ae9e6ce69bea7aad0c6c83d\$lut for cells of type $lut.
-Using template $paramod$76627dd104685e3b65cf03514e459d654c30ea93\$lut for cells of type $lut.
+Using template $paramod$0b2f6d18ed7aab96286d7ed0f8f94b0da90632ef\$lut for cells of type $lut.
+Using template $paramod$cbcad7797bfc5e0b3e1b59f5d73b315189d80352\$lut for cells of type $lut.
+Using template $paramod$3a6936e15dda535cf682188085fd0ff172da5872\$lut for cells of type $lut.
 Using template $paramod$f5486d984b461b453d967b3f253a761a344c5726\$lut for cells of type $lut.
+Using template $paramod$a964f8ed466638f11766930007624f9261481a37\$lut for cells of type $lut.
+Using template $paramod$eedd6b6c28db8e13b5d8d9a0e1ac5b093390056d\$lut for cells of type $lut.
+Using template $paramod$76627dd104685e3b65cf03514e459d654c30ea93\$lut for cells of type $lut.
+Using template $paramod$9c14fa336ac296e635ba40b821918e34b418785f\$lut for cells of type $lut.
+Using template $paramod$269a600b91f9f9c102e25133b9d5c7461d78a012\$lut for cells of type $lut.
+Using template $paramod$a143d71bbb10b585f504a79289ce052bb5edb8bc\$lut for cells of type $lut.
 Using template $paramod$71481f347eb185b4f7d69eec62eb09debb4326cc\$lut for cells of type $lut.
+Using template $paramod$f253af30e2ea00880f18aec1e6bb9d31e8ac0a1c\$lut for cells of type $lut.
+Using template $paramod$330225a093b09223b217565057f209a5e277d612\$lut for cells of type $lut.
+Using template $paramod$430e30b3eefc519e47ddc3e32ff6951d616126a6\$lut for cells of type $lut.
 Using template $paramod$3e7e0842a08fc20c9d4894656c0afa98164fb590\$lut for cells of type $lut.
 Using template $paramod$3f0014900615f310e2b3efe6944e439d4c2a61d5\$lut for cells of type $lut.
-Using template $paramod$cbcad7797bfc5e0b3e1b59f5d73b315189d80352\$lut for cells of type $lut.
-Using template $paramod$f253af30e2ea00880f18aec1e6bb9d31e8ac0a1c\$lut for cells of type $lut.
-Using template $paramod$b0c9a8d4fd3ac93bb888fedb5df24d60064cc6a7\$lut for cells of type $lut.
-Using template $paramod$34640e550aa92c4b5fd4657547621b522b3c184a\$lut for cells of type $lut.
-Using template $paramod$259bf79c16dfa8e60eefe05dd2ee81c513b6cdc3\$lut for cells of type $lut.
-Using template $paramod$3a6936e15dda535cf682188085fd0ff172da5872\$lut for cells of type $lut.
 Using template $paramod$fa8cf77aa0670544a6f90482cd6efca033584114\$lut for cells of type $lut.
 Using template $paramod$f08680c4d73a69f503ecbd8adbbb6d3612202380\$lut for cells of type $lut.
-Using template $paramod$eedd6b6c28db8e13b5d8d9a0e1ac5b093390056d\$lut for cells of type $lut.
-Using template $paramod$330225a093b09223b217565057f209a5e277d612\$lut for cells of type $lut.
-Using template $paramod$642083ecd6f3102fba4a10e2e108e56b49f9aa23\$lut for cells of type $lut.
+Using template $paramod$34640e550aa92c4b5fd4657547621b522b3c184a\$lut for cells of type $lut.
+Using template $paramod$26f7508040f3e8b3feeac39d21d1f8c33255bccf\$lut for cells of type $lut.
+Using template $paramod$259bf79c16dfa8e60eefe05dd2ee81c513b6cdc3\$lut for cells of type $lut.
+Using template $paramod$b0c9a8d4fd3ac93bb888fedb5df24d60064cc6a7\$lut for cells of type $lut.
 No more expansions possible.
-<suppressed ~3409 debug messages>
+<suppressed ~3318 debug messages>
 
 8.45. Executing XILINX_DFFOPT pass (optimize FF control signal usage).
 Optimizing FFs in alu.
@@ -5135,83 +5125,83 @@ Optimizing FFs in soc_top.
 
 8.46. Executing OPT_LUT_INS pass (discard unused LUT inputs).
 Optimizing LUTs in alu.
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13808.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13742.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13742.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13793.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13798.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13755.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13755.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13803.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13752.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13742.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
-  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13755.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13803.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13742.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13808.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13793.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13786.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13755.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
   Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13752.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13798.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 1)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13804.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13794.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13799.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13809.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13760.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13768.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13780.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 2)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 4)
+  Optimizing lut $abc$13721$auto$blifparse.cc:525:parse_blif$13838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 5)
 Optimizing LUTs in control_unit.
 Optimizing LUTs in cpu_core.
+  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
+  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 3)
   Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 3)
+  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 3)
   Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13891.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 0)
   Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13895.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
-  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 3)
-  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (6 -> 3)
-  Optimizing lut $abc$13885$auto$blifparse.cc:525:parse_blif$13890.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (6 -> 0)
 Optimizing LUTs in ram.
 Optimizing LUTs in regfile.
 Optimizing LUTs in rom.
@@ -5228,7 +5218,7 @@ Optimizing LUTs in soc_top.
 
 8.47. Executing CLKBUFMAP pass (inserting clock buffers).
 Inserting BUFG on soc_top.$iopadmap$clk[0].
-Removed 29 unused cells and 4508 unused wires.
+Removed 29 unused cells and 4505 unused wires.
 
 8.48. Executing HIERARCHY pass (managing design hierarchy).
 
@@ -5363,10 +5353,10 @@ Removed 0 unused modules.
 
 === soc_top ===
 
-   Number of wires:                197
-   Number of wire bits:           1186
+   Number of wires:                201
+   Number of wire bits:           1194
    Number of public wires:          39
-   Number of public wire bits:     571
+   Number of public wire bits:     569
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -5401,10 +5391,10 @@ Removed 0 unused modules.
      ram                             1
      rom                             1
 
-   Number of wires:                655
-   Number of wire bits:           3090
+   Number of wires:                659
+   Number of wire bits:           3098
    Number of public wires:         214
-   Number of public wire bits:    1518
+   Number of public wire bits:    1516
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -5538,10 +5528,10 @@ Found and reported 0 problems.
 
 === soc_top ===
 
-   Number of wires:                197
-   Number of wire bits:           1186
+   Number of wires:                201
+   Number of wire bits:           1194
    Number of public wires:          39
-   Number of public wire bits:     571
+   Number of public wire bits:     569
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -5574,10 +5564,10 @@ Found and reported 0 problems.
      ram                             1
      rom                             1
 
-   Number of wires:                655
-   Number of wire bits:           3090
+   Number of wires:                659
+   Number of wire bits:           3098
    Number of public wires:         214
-   Number of public wire bits:    1518
+   Number of public wire bits:    1516
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -5600,6 +5590,6 @@ Found and reported 0 problems.
      RAM256X1S                      16
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: ce0e1c6574, CPU: user 15.20s system 0.33s, MEM: 139.73 MB peak
+End of script. Logfile hash: 4ca8ca7f99, CPU: user 20.24s system 0.48s, MEM: 139.65 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 26% 25x read_verilog (4 sec), 12% 1x abc (2 sec), ...
+Time spent: 28% 25x read_verilog (6 sec), 10% 1x abc (2 sec), ...

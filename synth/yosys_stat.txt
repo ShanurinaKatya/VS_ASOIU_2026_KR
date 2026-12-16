@@ -82,8 +82,6 @@ Used module:         \control_unit
 Used module:     \ram
 Used module:     \rom
 Removed 0 unused modules.
-Mapping positional arguments of cell soc_top.u_ram (ram).
-Mapping positional arguments of cell soc_top.u_rom (rom).
 
 8.2. Executing PROC pass (convert processes to netlists).
 
@@ -99,8 +97,8 @@ Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2465 in modu
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2454 in module soc_top.
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2443 in module soc_top.
 Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:0$2432 in module soc_top.
-Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:29$2393 in module soc_top.
-Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:18$2387 in module soc_top.
+Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:130$2393 in module soc_top.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:105$2387 in module soc_top.
 Removed 1 dead cases from process $proc$rtl/regfile.v:0$812 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/regfile.v:0$812 in module regfile.
 Removed 1 dead cases from process $proc$rtl/regfile.v:0$809 in module regfile.
@@ -109,7 +107,7 @@ Removed 1 dead cases from process $proc$rtl/regfile.v:0$806 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/regfile.v:0$806 in module regfile.
 Marked 3 switch rules as full_case in process $proc$rtl/regfile.v:20$799 in module regfile.
 Marked 1 switch rules as full_case in process $proc$rtl/ram.v:24$303 in module ram.
-Marked 7 switch rules as full_case in process $proc$rtl/cpu_core.v:120$51 in module cpu_core.
+Marked 7 switch rules as full_case in process $proc$rtl/cpu_core.v:123$51 in module cpu_core.
 Marked 1 switch rules as full_case in process $proc$rtl/control_unit.v:43$11 in module control_unit.
 Marked 1 switch rules as full_case in process $proc$rtl/alu.v:21$1 in module alu.
 Removed a total of 3 dead cases.
@@ -121,10 +119,10 @@ Promoted 813 assignments to connections.
 8.2.4. Executing PROC_INIT pass (extract init attributes).
 
 8.2.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:29$2393'.
-Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:130$2393'.
+Found async reset \rst in `\soc_top.$proc$rtl/soc_top.v:105$2387'.
 Found async reset \rst in `\regfile.$proc$rtl/regfile.v:20$799'.
-Found async reset \rst in `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Found async reset \rst in `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
 
 8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 8 switches.
@@ -132,23 +130,23 @@ Converted 8 switches.
 
 8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2373.$result[6:0]$2513
+     1/1: $1\digit$func$rtl/soc_top.v:175$2373.$result[6:0]$2513
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2372.$result[6:0]$2502
+     1/1: $1\digit$func$rtl/soc_top.v:175$2372.$result[6:0]$2502
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2371.$result[6:0]$2491
+     1/1: $1\digit$func$rtl/soc_top.v:175$2371.$result[6:0]$2491
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2370.$result[6:0]$2480
+     1/1: $1\digit$func$rtl/soc_top.v:175$2370.$result[6:0]$2480
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2369.$result[6:0]$2469
+     1/1: $1\digit$func$rtl/soc_top.v:175$2369.$result[6:0]$2469
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2368.$result[6:0]$2458
+     1/1: $1\digit$func$rtl/soc_top.v:175$2368.$result[6:0]$2458
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2367.$result[6:0]$2447
+     1/1: $1\digit$func$rtl/soc_top.v:175$2367.$result[6:0]$2447
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-     1/1: $1\digit$func$rtl/soc_top.v:45$2366.$result[6:0]$2436
+     1/1: $1\digit$func$rtl/soc_top.v:175$2366.$result[6:0]$2436
 Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
      1/10: $0\best[31:0] [31:16]
      2/10: $0\best[31:0] [15:0]
      3/10: $0\prev[0:0]
@@ -159,7 +157,7 @@ Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
      8/10: $0\valid[0:0]
      9/10: $0\lfsr[15:0]
     10/10: $0\led[0:0]
-Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
      1/5: $0\conv_busy[0:0]
      2/5: $0\conv_cnt[5:0]
      3/5: $0\conv_shift[63:0]
@@ -191,7 +189,7 @@ Creating decoders for process `\ram.$proc$rtl/ram.v:24$303'.
      1/3: $1$memwr$\mem$rtl/ram.v:26$299_EN[15:0]$311
      2/3: $1$memwr$\mem$rtl/ram.v:26$299_DATA[15:0]$310
      3/3: $1$memwr$\mem$rtl/ram.v:26$299_ADDR[7:0]$309
-Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
      1/6: $0\lt_flag[0:0]
      2/6: $0\z_flag[0:0]
      3/6: $0\wait_cnt[17:0]
@@ -217,34 +215,34 @@ Creating decoders for process `\alu.$proc$rtl/alu.v:21$1'.
      1/1: $1\y[15:0]
 
 8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2364.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2373.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2373.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2363.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2372.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2372.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2362.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2371.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2371.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2361.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2370.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2370.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2360.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2369.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2369.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2359.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2368.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2368.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2358.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2367.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2367.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2357.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2366.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:45$2366.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2356.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.b' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
-No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:9$2365.k' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2364.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2373.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2373.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2509'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2363.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2372.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2372.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2498'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2362.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2371.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2371.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2487'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2361.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2370.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2370.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2476'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2360.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2369.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2369.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2465'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2359.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2368.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2368.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2454'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2358.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2367.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2367.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2443'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2357.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2366.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\digit$func$rtl/soc_top.v:175$2366.n' from process `\soc_top.$proc$rtl/soc_top.v:0$2432'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2356.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.$result' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.b' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
+No latch inferred for signal `\soc_top.\add3$func$rtl/soc_top.v:43$2365.k' from process `\soc_top.$proc$rtl/soc_top.v:0$2403'.
 No latch inferred for signal `\rom.\k' from process `\rom.$proc$rtl/rom.v:0$1842'.
 No latch inferred for signal `\rom.$memwr$\mem$rtl/rom.v:14$816_EN' from process `\rom.$proc$rtl/rom.v:0$1842'.
 No latch inferred for signal `\rom.$memwr$\mem$rtl/rom.v:14$817_EN' from process `\rom.$proc$rtl/rom.v:0$1842'.
@@ -1019,33 +1017,33 @@ No latch inferred for signal `\control_unit.\alu_op' from process `\control_unit
 No latch inferred for signal `\alu.\y' from process `\alu.$proc$rtl/alu.v:21$1'.
 
 8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\soc_top.\led' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\led' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2947' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\best' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\best' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2948' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\b1' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\b1' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2949' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\b2' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\b2' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2950' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\prev' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\prev' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2951' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\valid' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\valid' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2952' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\tick' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\tick' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2953' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\capture' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\capture' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2954' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\lfsr' using process `\soc_top.$proc$rtl/soc_top.v:29$2393'.
+Creating register for signal `\soc_top.\lfsr' using process `\soc_top.$proc$rtl/soc_top.v:130$2393'.
   created $adff cell `$procdff$2955' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\bcd_digits' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\bcd_digits' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$2956' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\best_seen' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\best_seen' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$2957' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_shift' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_shift' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$2958' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_cnt' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_cnt' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$2959' with positive edge clock and positive level reset.
-Creating register for signal `\soc_top.\conv_busy' using process `\soc_top.$proc$rtl/soc_top.v:18$2387'.
+Creating register for signal `\soc_top.\conv_busy' using process `\soc_top.$proc$rtl/soc_top.v:105$2387'.
   created $adff cell `$procdff$2960' with positive edge clock and positive level reset.
 Creating register for signal `\regfile.\i' using process `\regfile.$proc$rtl/regfile.v:20$799'.
   created $adff cell `$procdff$2961' with positive edge clock and positive level reset.
@@ -1075,17 +1073,17 @@ Creating register for signal `\ram.$memwr$\mem$rtl/ram.v:26$299_DATA' using proc
   created $dff cell `$procdff$2973' with positive edge clock.
 Creating register for signal `\ram.$memwr$\mem$rtl/ram.v:26$299_EN' using process `\ram.$proc$rtl/ram.v:24$303'.
   created $dff cell `$procdff$2974' with positive edge clock.
-Creating register for signal `\cpu_core.\pc' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\pc' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2975' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\halted_r' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\halted_r' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2976' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\wait_busy' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\wait_busy' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2977' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\wait_cnt' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\wait_cnt' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2978' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\z_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\z_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2979' with positive edge clock and positive level reset.
-Creating register for signal `\cpu_core.\lt_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Creating register for signal `\cpu_core.\lt_flag' using process `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
   created $adff cell `$procdff$2980' with positive edge clock and positive level reset.
 
 8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
@@ -1108,10 +1106,10 @@ Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2443'.
 Found and cleaned up 1 empty switch in `\soc_top.$proc$rtl/soc_top.v:0$2432'.
 Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2432'.
 Removing empty process `soc_top.$proc$rtl/soc_top.v:0$2403'.
-Found and cleaned up 5 empty switches in `\soc_top.$proc$rtl/soc_top.v:29$2393'.
-Removing empty process `soc_top.$proc$rtl/soc_top.v:29$2393'.
-Found and cleaned up 3 empty switches in `\soc_top.$proc$rtl/soc_top.v:18$2387'.
-Removing empty process `soc_top.$proc$rtl/soc_top.v:18$2387'.
+Found and cleaned up 5 empty switches in `\soc_top.$proc$rtl/soc_top.v:130$2393'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:130$2393'.
+Found and cleaned up 3 empty switches in `\soc_top.$proc$rtl/soc_top.v:105$2387'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:105$2387'.
 Removing empty process `rom.$proc$rtl/rom.v:0$1842'.
 Found and cleaned up 1 empty switch in `\regfile.$proc$rtl/regfile.v:0$812'.
 Removing empty process `regfile.$proc$rtl/regfile.v:0$812'.
@@ -1124,8 +1122,8 @@ Removing empty process `regfile.$proc$rtl/regfile.v:20$799'.
 Removing empty process `ram.$proc$rtl/ram.v:0$553'.
 Found and cleaned up 1 empty switch in `\ram.$proc$rtl/ram.v:24$303'.
 Removing empty process `ram.$proc$rtl/ram.v:24$303'.
-Found and cleaned up 8 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:120$51'.
-Removing empty process `cpu_core.$proc$rtl/cpu_core.v:120$51'.
+Found and cleaned up 8 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:123$51'.
+Removing empty process `cpu_core.$proc$rtl/cpu_core.v:123$51'.
 Found and cleaned up 1 empty switch in `\control_unit.$proc$rtl/control_unit.v:43$11'.
 Removing empty process `control_unit.$proc$rtl/control_unit.v:43$11'.
 Found and cleaned up 1 empty switch in `\alu.$proc$rtl/alu.v:21$1'.
@@ -1484,7 +1482,7 @@ Adding EN signal on $procdff$2962 ($adff) from module regfile (D = \wdata, Q = \
 Adding EN signal on $procdff$2959 ($adff) from module soc_top (D = $0\conv_cnt[5:0], Q = \conv_cnt).
 Adding EN signal on $procdff$2958 ($adff) from module soc_top (D = $0\conv_shift[63:0], Q = \conv_shift).
 Adding EN signal on $procdff$2957 ($adff) from module soc_top (D = \best, Q = \best_seen).
-Adding EN signal on $procdff$2956 ($adff) from module soc_top (D = { \add3$func$rtl/soc_top.v:9$2356.$result [30:0] \conv_shift [31] }, Q = \bcd_digits).
+Adding EN signal on $procdff$2956 ($adff) from module soc_top (D = { \add3$func$rtl/soc_top.v:43$2356.$result [30:0] \conv_shift [31] }, Q = \bcd_digits).
 Adding EN signal on $procdff$2954 ($adff) from module soc_top (D = \tick, Q = \capture).
 Adding EN signal on $procdff$2948 ($adff) from module soc_top (D = \mem_wdata, Q = \best [31:16]).
 Adding EN signal on $procdff$2948 ($adff) from module soc_top (D = \mem_wdata, Q = \best [15:0]).
@@ -1691,10 +1689,10 @@ Removed top 1 bits (of 5) from port B of cell control_unit.$procmux$2887_CMP0 ($
 Removed top 1 bits (of 5) from port B of cell control_unit.$procmux$2924_CMP0 ($eq).
 Removed top 1 bits (of 2) from port B of cell cpu_core.$auto$opt_dff.cc:195:make_patterns_logic$3010 ($ne).
 Removed top 3 bits (of 4) from port B of cell cpu_core.$auto$opt_dff.cc:195:make_patterns_logic$3008 ($ne).
-Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:108$35 ($eq).
-Removed top 17 bits (of 18) from port B of cell cpu_core.$eq$rtl/cpu_core.v:131$52 ($eq).
-Removed top 17 bits (of 18) from port B of cell cpu_core.$sub$rtl/cpu_core.v:134$53 ($sub).
-Removed top 8 bits (of 9) from port B of cell cpu_core.$add$rtl/cpu_core.v:144$54 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:111$35 ($eq).
+Removed top 17 bits (of 18) from port B of cell cpu_core.$eq$rtl/cpu_core.v:134$52 ($eq).
+Removed top 17 bits (of 18) from port B of cell cpu_core.$sub$rtl/cpu_core.v:137$53 ($sub).
+Removed top 8 bits (of 9) from port B of cell cpu_core.$add$rtl/cpu_core.v:147$54 ($add).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:0$312 (mem).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:18$313 (mem).
 Removed top 24 address bits (of 32) from memory init port ram.$meminit$\mem$rtl/ram.v:18$314 (mem).
@@ -2469,32 +2467,31 @@ Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:3
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$2543 ($auto$proc_rom.cc:150:do_switch$2541).
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$2547 ($auto$proc_rom.cc:150:do_switch$2545).
 Removed top 28 address bits (of 32) from memory init port soc_top.$auto$mem.cc:319:emit$2551 ($auto$proc_rom.cc:150:do_switch$2549).
-Removed top 1 bits (of 6) from port B of cell soc_top.$eq$rtl/soc_top.v:24$2391 ($eq).
-Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:25$2392 ($add).
-Removed top 26 bits (of 32) from port Y of cell soc_top.$add$rtl/soc_top.v:25$2392 ($add).
-Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:34$2399 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2408 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2409 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2411 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2412 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2414 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2415 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2417 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2418 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2420 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2421 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2423 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2424 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2426 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2427 ($add).
-Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:14$2429 ($ge).
-Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from mux cell soc_top.$ternary$rtl/soc_top.v:14$2431 ($mux).
-Removed top 1 bits (of 4) from port Y of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from port A of cell soc_top.$add$rtl/soc_top.v:14$2430 ($add).
-Removed top 1 bits (of 4) from wire soc_top.$add$rtl/soc_top.v:14$2430_Y.
-Removed top 26 bits (of 32) from wire soc_top.$add$rtl/soc_top.v:25$2392_Y.
-Removed top 1 bits (of 32) from wire soc_top.add3$func$rtl/soc_top.v:9$2356.$result.
+Removed top 1 bits (of 6) from port B of cell soc_top.$eq$rtl/soc_top.v:120$2391 ($eq).
+Removed top 5 bits (of 6) from port B of cell soc_top.$add$rtl/soc_top.v:124$2392 ($add).
+Removed top 31 bits (of 32) from port B of cell soc_top.$add$rtl/soc_top.v:146$2399 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2408 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2409 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2411 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2412 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2414 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2415 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2417 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2418 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2420 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2421 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2423 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2424 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2426 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2427 ($add).
+Removed top 1 bits (of 4) from port B of cell soc_top.$ge$rtl/soc_top.v:78$2429 ($ge).
+Removed top 2 bits (of 4) from port B of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from mux cell soc_top.$ternary$rtl/soc_top.v:78$2431 ($mux).
+Removed top 1 bits (of 4) from port Y of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from port A of cell soc_top.$add$rtl/soc_top.v:79$2430 ($add).
+Removed top 1 bits (of 4) from wire soc_top.$add$rtl/soc_top.v:79$2430_Y.
+Removed top 1 bits (of 32) from wire soc_top.add3$func$rtl/soc_top.v:43$2356.$result.
+Removed top 2 bits (of 6) from wire soc_top.conv_cnt.
 Removed top 31 bits (of 64) from wire soc_top.conv_next.
 
 8.10. Executing PEEPOPT pass (run peephole optimizers).
@@ -2507,7 +2504,7 @@ Finding unused cells or wires in module \ram..
 Finding unused cells or wires in module \regfile..
 Finding unused cells or wires in module \rom..
 Finding unused cells or wires in module \soc_top..
-Removed 0 unused cells and 4 unused wires.
+Removed 0 unused cells and 3 unused wires.
 <suppressed ~1 debug messages>
 
 8.12. Executing ALUMACC pass (create $alu and $macc cells).
@@ -2522,14 +2519,14 @@ Extracting $alu and $macc cells in module alu:
 Extracting $alu and $macc cells in module control_unit:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module cpu_core:
-  creating $macc model for $add$rtl/cpu_core.v:144$54 ($add).
-  creating $macc model for $sub$rtl/cpu_core.v:134$53 ($sub).
-  creating $alu model for $macc $sub$rtl/cpu_core.v:134$53.
-  creating $alu model for $macc $add$rtl/cpu_core.v:144$54.
-  creating $alu model for $lt$rtl/cpu_core.v:113$41 ($lt): new $alu
-  creating $alu cell for $lt$rtl/cpu_core.v:113$41: $auto$alumacc.cc:485:replace_alu$3084
-  creating $alu cell for $add$rtl/cpu_core.v:144$54: $auto$alumacc.cc:485:replace_alu$3097
-  creating $alu cell for $sub$rtl/cpu_core.v:134$53: $auto$alumacc.cc:485:replace_alu$3100
+  creating $macc model for $add$rtl/cpu_core.v:147$54 ($add).
+  creating $macc model for $sub$rtl/cpu_core.v:137$53 ($sub).
+  creating $alu model for $macc $sub$rtl/cpu_core.v:137$53.
+  creating $alu model for $macc $add$rtl/cpu_core.v:147$54.
+  creating $alu model for $lt$rtl/cpu_core.v:116$41 ($lt): new $alu
+  creating $alu cell for $lt$rtl/cpu_core.v:116$41: $auto$alumacc.cc:485:replace_alu$3084
+  creating $alu cell for $add$rtl/cpu_core.v:147$54: $auto$alumacc.cc:485:replace_alu$3097
+  creating $alu cell for $sub$rtl/cpu_core.v:137$53: $auto$alumacc.cc:485:replace_alu$3100
   created 3 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module ram:
   creating $alu model for $lt$rtl/ram.v:22$300 ($lt): new $alu
@@ -2540,55 +2537,55 @@ Extracting $alu and $macc cells in module regfile:
 Extracting $alu and $macc cells in module rom:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module soc_top:
-  creating $macc model for $add$rtl/soc_top.v:14$2409 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2412 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2415 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2418 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2421 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2424 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2427 ($add).
-  creating $macc model for $add$rtl/soc_top.v:14$2430 ($add).
-  creating $macc model for $add$rtl/soc_top.v:25$2392 ($add).
-  creating $macc model for $add$rtl/soc_top.v:34$2399 ($add).
-  creating $alu model for $macc $add$rtl/soc_top.v:34$2399.
-  creating $alu model for $macc $add$rtl/soc_top.v:25$2392.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2430.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2427.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2424.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2421.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2418.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2415.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2412.
-  creating $alu model for $macc $add$rtl/soc_top.v:14$2409.
-  creating $alu model for $ge$rtl/soc_top.v:14$2408 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2411 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2414 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2417 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2420 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2423 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2426 ($ge): new $alu
-  creating $alu model for $ge$rtl/soc_top.v:14$2429 ($ge): new $alu
-  creating $alu model for $lt$rtl/soc_top.v:11$2385 ($lt): new $alu
-  creating $alu model for $procmux$2578_CMP0 ($eq): merged with $lt$rtl/soc_top.v:11$2385.
-  creating $alu cell for $lt$rtl/soc_top.v:11$2385, $procmux$2578_CMP0: $auto$alumacc.cc:485:replace_alu$3118
-  creating $alu cell for $ge$rtl/soc_top.v:14$2429: $auto$alumacc.cc:485:replace_alu$3125
-  creating $alu cell for $ge$rtl/soc_top.v:14$2426: $auto$alumacc.cc:485:replace_alu$3134
-  creating $alu cell for $ge$rtl/soc_top.v:14$2423: $auto$alumacc.cc:485:replace_alu$3143
-  creating $alu cell for $ge$rtl/soc_top.v:14$2420: $auto$alumacc.cc:485:replace_alu$3152
-  creating $alu cell for $ge$rtl/soc_top.v:14$2417: $auto$alumacc.cc:485:replace_alu$3161
-  creating $alu cell for $ge$rtl/soc_top.v:14$2414: $auto$alumacc.cc:485:replace_alu$3170
-  creating $alu cell for $ge$rtl/soc_top.v:14$2411: $auto$alumacc.cc:485:replace_alu$3179
-  creating $alu cell for $ge$rtl/soc_top.v:14$2408: $auto$alumacc.cc:485:replace_alu$3188
-  creating $alu cell for $add$rtl/soc_top.v:14$2409: $auto$alumacc.cc:485:replace_alu$3197
-  creating $alu cell for $add$rtl/soc_top.v:14$2412: $auto$alumacc.cc:485:replace_alu$3200
-  creating $alu cell for $add$rtl/soc_top.v:14$2415: $auto$alumacc.cc:485:replace_alu$3203
-  creating $alu cell for $add$rtl/soc_top.v:14$2418: $auto$alumacc.cc:485:replace_alu$3206
-  creating $alu cell for $add$rtl/soc_top.v:14$2421: $auto$alumacc.cc:485:replace_alu$3209
-  creating $alu cell for $add$rtl/soc_top.v:14$2424: $auto$alumacc.cc:485:replace_alu$3212
-  creating $alu cell for $add$rtl/soc_top.v:14$2427: $auto$alumacc.cc:485:replace_alu$3215
-  creating $alu cell for $add$rtl/soc_top.v:14$2430: $auto$alumacc.cc:485:replace_alu$3218
-  creating $alu cell for $add$rtl/soc_top.v:25$2392: $auto$alumacc.cc:485:replace_alu$3221
-  creating $alu cell for $add$rtl/soc_top.v:34$2399: $auto$alumacc.cc:485:replace_alu$3224
+  creating $macc model for $add$rtl/soc_top.v:124$2392 ($add).
+  creating $macc model for $add$rtl/soc_top.v:146$2399 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2409 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2412 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2415 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2418 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2421 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2424 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2427 ($add).
+  creating $macc model for $add$rtl/soc_top.v:79$2430 ($add).
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2430.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2427.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2424.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2421.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2418.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2415.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2412.
+  creating $alu model for $macc $add$rtl/soc_top.v:79$2409.
+  creating $alu model for $macc $add$rtl/soc_top.v:146$2399.
+  creating $alu model for $macc $add$rtl/soc_top.v:124$2392.
+  creating $alu model for $ge$rtl/soc_top.v:78$2408 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2411 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2414 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2417 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2420 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2423 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2426 ($ge): new $alu
+  creating $alu model for $ge$rtl/soc_top.v:78$2429 ($ge): new $alu
+  creating $alu model for $lt$rtl/soc_top.v:34$2379 ($lt): new $alu
+  creating $alu model for $procmux$2578_CMP0 ($eq): merged with $lt$rtl/soc_top.v:34$2379.
+  creating $alu cell for $lt$rtl/soc_top.v:34$2379, $procmux$2578_CMP0: $auto$alumacc.cc:485:replace_alu$3118
+  creating $alu cell for $ge$rtl/soc_top.v:78$2429: $auto$alumacc.cc:485:replace_alu$3125
+  creating $alu cell for $ge$rtl/soc_top.v:78$2426: $auto$alumacc.cc:485:replace_alu$3134
+  creating $alu cell for $ge$rtl/soc_top.v:78$2423: $auto$alumacc.cc:485:replace_alu$3143
+  creating $alu cell for $ge$rtl/soc_top.v:78$2420: $auto$alumacc.cc:485:replace_alu$3152
+  creating $alu cell for $ge$rtl/soc_top.v:78$2417: $auto$alumacc.cc:485:replace_alu$3161
+  creating $alu cell for $ge$rtl/soc_top.v:78$2414: $auto$alumacc.cc:485:replace_alu$3170
+  creating $alu cell for $ge$rtl/soc_top.v:78$2411: $auto$alumacc.cc:485:replace_alu$3179
+  creating $alu cell for $ge$rtl/soc_top.v:78$2408: $auto$alumacc.cc:485:replace_alu$3188
+  creating $alu cell for $add$rtl/soc_top.v:124$2392: $auto$alumacc.cc:485:replace_alu$3197
+  creating $alu cell for $add$rtl/soc_top.v:146$2399: $auto$alumacc.cc:485:replace_alu$3200
+  creating $alu cell for $add$rtl/soc_top.v:79$2409: $auto$alumacc.cc:485:replace_alu$3203
+  creating $alu cell for $add$rtl/soc_top.v:79$2412: $auto$alumacc.cc:485:replace_alu$3206
+  creating $alu cell for $add$rtl/soc_top.v:79$2415: $auto$alumacc.cc:485:replace_alu$3209
+  creating $alu cell for $add$rtl/soc_top.v:79$2418: $auto$alumacc.cc:485:replace_alu$3212
+  creating $alu cell for $add$rtl/soc_top.v:79$2421: $auto$alumacc.cc:485:replace_alu$3215
+  creating $alu cell for $add$rtl/soc_top.v:79$2424: $auto$alumacc.cc:485:replace_alu$3218
+  creating $alu cell for $add$rtl/soc_top.v:79$2427: $auto$alumacc.cc:485:replace_alu$3221
+  creating $alu cell for $add$rtl/soc_top.v:79$2430: $auto$alumacc.cc:485:replace_alu$3224
   created 19 $alu and 0 $macc cells.
 
 8.13. Executing SHARE pass (SAT-based resource sharing).
@@ -2601,28 +2598,28 @@ Found 2 cells in module alu that may be considered for resource sharing.
     No candidates found.
 Found 8 cells in module soc_top that may be considered for resource sharing.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2550 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal $eq$rtl/soc_top.v:44$2437_Y.
+    Found 1 activation_patterns using ctrl signal $eq$rtl/soc_top.v:173$2437_Y.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2546 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2451_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2451_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2542 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2462_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2462_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2538 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2473_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2473_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2534 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2484_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2484_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2530 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2495_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2495_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2526 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2506_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2506_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
   Analyzing resource sharing options for $auto$mem.cc:273:emit$2522 ($memrd_v2):
-    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:45$2517_Y $eq$rtl/soc_top.v:44$2437_Y }.
+    Found 1 activation_patterns using ctrl signal { $logic_or$rtl/soc_top.v:174$2517_Y $eq$rtl/soc_top.v:173$2437_Y }.
     No candidates found.
 
 8.14. Executing OPT pass (performing simple optimizations).
@@ -3789,8 +3786,8 @@ Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cel
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $logic_not.
 Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
-Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_90_alu for cells of type $alu.
 Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $reduce_bool.
 Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $or.
@@ -4037,7 +4034,7 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 8.22.7.2. Re-integrating ABC results.
-ABC RESULTS:             ORNOT cells:       34
+ABC RESULTS:             ORNOT cells:       35
 ABC RESULTS:               NOT cells:      115
 ABC RESULTS:              NAND cells:       36
 ABC RESULTS:               NOR cells:       22
@@ -4045,8 +4042,8 @@ ABC RESULTS:               AND cells:       47
 ABC RESULTS:               MUX cells:      281
 ABC RESULTS:              XNOR cells:       21
 ABC RESULTS:               XOR cells:       98
-ABC RESULTS:            ANDNOT cells:      254
-ABC RESULTS:                OR cells:      157
+ABC RESULTS:            ANDNOT cells:      251
+ABC RESULTS:                OR cells:      159
 ABC RESULTS:        internal signals:      868
 ABC RESULTS:           input signals:      261
 ABC RESULTS:          output signals:      216
@@ -4234,15 +4231,15 @@ Removed 0 unused modules.
 
 === soc_top ===
 
-   Number of wires:                883
-   Number of wire bits:           1529
+   Number of wires:                884
+   Number of wire bits:           1533
    Number of public wires:          39
-   Number of public wire bits:     571
+   Number of public wire bits:     569
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
    Number of cells:               1301
-     $_ANDNOT_                     254
+     $_ANDNOT_                     251
      $_AND_                         47
      $_DFFE_PP0P_                  135
      $_DFFE_PP1P_                   64
@@ -4252,8 +4249,8 @@ Removed 0 unused modules.
      $_NAND_                        36
      $_NOR_                         21
      $_NOT_                        105
-     $_ORNOT_                       34
-     $_OR_                         157
+     $_ORNOT_                       35
+     $_OR_                         159
      $_XNOR_                        13
      $_XOR_                         98
      cpu_core                        1
@@ -4270,15 +4267,15 @@ Removed 0 unused modules.
      ram                             1
      rom                             1
 
-   Number of wires:               7214
-   Number of wire bits:          12120
+   Number of wires:               7215
+   Number of wire bits:          12124
    Number of public wires:         374
-   Number of public wire bits:    5166
+   Number of public wire bits:    5164
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
    Number of cells:              11444
-     $_ANDNOT_                    1180
+     $_ANDNOT_                    1177
      $_AND_                         80
      $_DFFE_PP0N_                    1
      $_DFFE_PP0P_                  292
@@ -4290,8 +4287,8 @@ Removed 0 unused modules.
      $_NAND_                       102
      $_NOR_                         77
      $_NOT_                        145
-     $_ORNOT_                      105
-     $_OR_                         904
+     $_ORNOT_                      106
+     $_OR_                         906
      $_XNOR_                        32
      $_XOR_                        184
 
@@ -4423,15 +4420,15 @@ Found and reported 0 problems.
 
 === soc_top ===
 
-   Number of wires:                883
-   Number of wire bits:           1529
+   Number of wires:                884
+   Number of wire bits:           1533
    Number of public wires:          39
-   Number of public wire bits:     571
+   Number of public wire bits:     569
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
    Number of cells:               1301
-     $_ANDNOT_                     254
+     $_ANDNOT_                     251
      $_AND_                         47
      $_DFFE_PP0P_                  135
      $_DFFE_PP1P_                   64
@@ -4441,8 +4438,8 @@ Found and reported 0 problems.
      $_NAND_                        36
      $_NOR_                         21
      $_NOT_                        105
-     $_ORNOT_                       34
-     $_OR_                         157
+     $_ORNOT_                       35
+     $_OR_                         159
      $_XNOR_                        13
      $_XOR_                         98
      cpu_core                        1
@@ -4459,15 +4456,15 @@ Found and reported 0 problems.
      ram                             1
      rom                             1
 
-   Number of wires:               7214
-   Number of wire bits:          12120
+   Number of wires:               7215
+   Number of wire bits:          12124
    Number of public wires:         374
-   Number of public wire bits:    5166
+   Number of public wire bits:    5164
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
    Number of cells:              11444
-     $_ANDNOT_                    1180
+     $_ANDNOT_                    1177
      $_AND_                         80
      $_DFFE_PP0N_                    1
      $_DFFE_PP0P_                  292
@@ -4479,12 +4476,12 @@ Found and reported 0 problems.
      $_NAND_                       102
      $_NOR_                         77
      $_NOT_                        145
-     $_ORNOT_                      105
-     $_OR_                         904
+     $_ORNOT_                      106
+     $_OR_                         906
      $_XNOR_                        32
      $_XOR_                        184
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: df1515288f, CPU: user 12.87s system 0.26s, MEM: 48.14 MB peak
+End of script. Logfile hash: 2bb9b90145, CPU: user 13.71s system 0.24s, MEM: 47.62 MB peak
 Yosys 0.33 (git sha1 2584903a060)
 Time spent: 23% 37x opt_expr (3 sec), 17% 26x opt_clean (2 sec), ...

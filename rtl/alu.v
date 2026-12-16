@@ -3,33 +3,33 @@
 // op — 5-битный код операции (совпадает с полем opcode инструкции).
 // Флаги Z/LT формируются в cpu_core по результату CMP/CMPI.
 module alu (
-    input  wire [15:0] a,
-    input  wire [15:0] b,
-    input  wire [4:0]  op,
-    output reg  [15:0] y
+    input  wire [15:0] a,    // первый 16-битный операнд
+    input  wire [15:0] b,    // второй 16-битный операнд
+    input  wire [4:0]  op,   // код операции (5 бит)
+    output reg  [15:0] y     // результат операции (16 бит)
 );
-    localparam OP_ADD = 5'd3;
-    localparam OP_SHL = 5'd4;
-    localparam OP_SHR = 5'd5;
-    localparam OP_CMP = 5'd6;
-    localparam OP_SUB = 5'd7;
-    localparam OP_AND = 5'd8;
-    localparam OP_OR  = 5'd9;
-    localparam OP_XOR = 5'd10;
-    localparam OP_NOT = 5'd11;
+    localparam OP_ADD = 5'd3;  // код операции сложения
+    localparam OP_SHL = 5'd4;  // код операции логического сдвига влево
+    localparam OP_SHR = 5'd5;  // код операции логического сдвига вправо
+    localparam OP_CMP = 5'd6;  // код операции сравнения (вычитание без записи)
+    localparam OP_SUB = 5'd7;  // код операции вычитания
+    localparam OP_AND = 5'd8;  // код операции побитового И
+    localparam OP_OR  = 5'd9;  // код операции побитового ИЛИ
+    localparam OP_XOR = 5'd10; // код операции побитового исключающего ИЛИ
+    localparam OP_NOT = 5'd11; // код операции побитового НЕ
 
-    always @* begin
-        case (op)
-            OP_ADD: y = a + b;
-            OP_SUB: y = a - b;
-            OP_AND: y = a & b;
-            OP_OR:  y = a | b;
-            OP_XOR: y = a ^ b;
-            OP_NOT: y = ~a;
-            OP_SHL: y = a << b[3:0];
-            OP_SHR: y = a >> b[3:0];
-            OP_CMP: y = a - b;       // используется только для флагов
-            default: y = 16'h0000;
+    always @* begin  // комбинационная логика: результат зависит только от входов
+        case (op)  // выбираем операцию по коду op
+            OP_ADD: y = a + b;            // сложение a + b
+            OP_SUB: y = a - b;            // вычитание a - b
+            OP_AND: y = a & b;            // побитовое И
+            OP_OR:  y = a | b;            // побитовое ИЛИ
+            OP_XOR: y = a ^ b;            // побитовое исключающее ИЛИ
+            OP_NOT: y = ~a;               // побитовое НЕ первого операнда
+            OP_SHL: y = a << b[3:0];      // сдвиг a влево на b[3:0] бит
+            OP_SHR: y = a >> b[3:0];      // сдвиг a вправо на b[3:0] бит
+            OP_CMP: y = a - b;            // вычитание: результат используется для флагов
+            default: y = 16'h0000;        // для неизвестной операции результат 0
         endcase
     end
 endmodule
