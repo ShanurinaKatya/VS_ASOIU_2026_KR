@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797430428" />
+    <testcase name="interactive" classname="interactive" file="/home/ekaterina/bmstu/kurBC/tb/interactive.py" lineno="78" time="3.1258418560028076" sim_time_ns="261000000.001" ratio_time="83497506.27971806" />
+  </testsuite>
+</testsuites>

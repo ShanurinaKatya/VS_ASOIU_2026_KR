@@ -3,33 +3,40 @@
 // op — 5-битный код операции (совпадает с полем opcode инструкции).
 // Флаги Z/LT формируются в cpu_core по результату CMP/CMPI.
 module alu (
+    // Вход A: первый операнд (для CMPI — значение регистра Rd)
     input  wire [15:0] a,
+    // Вход B: второй операнд (для CMPI — непосредственное значение imm16)
     input  wire [15:0] b,
+    // Код выполняемой операции (5 бит)
     input  wire [4:0]  op,
+    // Результат выбранной операции (16 бит)
     output reg  [15:0] y
 );
-    localparam OP_ADD = 5'd3;
-    localparam OP_SHL = 5'd4;
-    localparam OP_SHR = 5'd5;
-    localparam OP_CMP = 5'd6;
-    localparam OP_SUB = 5'd7;
-    localparam OP_AND = 5'd8;
-    localparam OP_OR  = 5'd9;
-    localparam OP_XOR = 5'd10;
-    localparam OP_NOT = 5'd11;
+    // Коды операций, совпадающие с кодами инструкций в control_unit
+    localparam OP_ADD = 5'd3;   // сложение
+    localparam OP_SHL = 5'd4;   // логический сдвиг влево
+    localparam OP_SHR = 5'd5;   // логический сдвиг вправо
+    localparam OP_CMP = 5'd6;   // сравнение (результат нужен для флагов)
+    localparam OP_SUB = 5'd7;   // вычитание
+    localparam OP_AND = 5'd8;   // побитовое И
+    localparam OP_OR  = 5'd9;   // побитовое ИЛИ
+    localparam OP_XOR = 5'd10;  // побитовое исключающее ИЛИ
+    localparam OP_NOT = 5'd11;  // побитовое НЕ
 
+    // Комбинационная логика: y зависит только от a, b и op
     always @* begin
+        // Выбираем операцию по коду op
         case (op)
-            OP_ADD: y = a + b;
-            OP_SUB: y = a - b;
-            OP_AND: y = a & b;
-            OP_OR:  y = a | b;
-            OP_XOR: y = a ^ b;
-            OP_NOT: y = ~a;
-            OP_SHL: y = a << b[3:0];
-            OP_SHR: y = a >> b[3:0];
+            OP_ADD: y = a + b;          // сложение двух 16-битных чисел
+            OP_SUB: y = a - b;          // вычитание
+            OP_AND: y = a & b;          // побитовое И
+            OP_OR:  y = a | b;          // побитовое ИЛИ
+            OP_XOR: y = a ^ b;          // побитовое исключающее ИЛИ
+            OP_NOT: y = ~a;             // побитовое отрицание a
+            OP_SHL: y = a << b[3:0];    // сдвиг a влево на младшие 4 бита b
+            OP_SHR: y = a >> b[3:0];    // сдвиг a вправо на младшие 4 бита b
             OP_CMP: y = a - b;       // используется только для флагов
-            default: y = 16'h0000;
+            default: y = 16'h0000;      // для остальных кодов — ноль (NOP)
         endcase
     end
 endmodule
